@@ -1,4 +1,4 @@
-import Logger from "./Logger.js";
+import Logger from "./legacy-logger.js";
 
 export class RetrieveHelpers {
   /**

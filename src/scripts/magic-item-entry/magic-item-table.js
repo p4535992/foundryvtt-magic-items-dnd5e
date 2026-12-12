@@ -1,7 +1,7 @@
 import { MAGICITEMS } from "../config.js";
-import Logger from "../lib/Logger.js";
+import Logger from "../lib/legacy-logger.js";
 import { MagicItemHelpers } from "../magic-item-helpers.js";
-import { AbstractMagicItemEntry } from "./AbstractMagicItemEntry.js";
+import { AbstractMagicItemEntry } from "./abstract-magic-item-entry.js";
 
 export class MagicItemTable extends AbstractMagicItemEntry {
   entityCls() {

@@ -17,7 +17,7 @@ So when you set up to run a macro with this module these arguments are already "
 - **event**: The javascript event passed from the module to the macro.
 - **args**: Additional arguments passed from the module to the macro.
 
-## API - /API/api.js
+## API - src/scripts/api-legacy.js
 
 ### actor(id) ⇒ <code>Actor</code>
 
@@ -171,6 +171,6 @@ await game.modules.get("magicitems").api.execActorLongRest("Actor.ZV4Lqx6nZhcxGl
 
 ---
 
-## MIGRATION - /api/migration.js
+## MIGRATION - src/scripts/migration.js
 
 ### TODO

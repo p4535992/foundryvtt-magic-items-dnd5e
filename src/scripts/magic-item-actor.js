@@ -1,9 +1,9 @@
 import { MAGICITEMS } from "./config.js";
 import CONSTANTS from "./constants.js";
-import Logger from "./lib/Logger.js";
+import Logger from "./lib/legacy-logger.js";
 import { RetrieveHelpers } from "./lib/retrieve-helpers.js";
 import { MagicItemHelpers } from "./magic-item-helpers.js";
-import { OwnedMagicItem } from "./magic-item/OwnedMagicItem.js";
+import { OwnedMagicItem } from "./magic-item/owned-magic-item.js";
 
 /**
  * "Aspect" class that dynamically extends the original Actor in order to handle magic items.

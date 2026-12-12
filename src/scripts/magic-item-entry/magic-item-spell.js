@@ -1,4 +1,4 @@
-import { AbstractMagicItemEntry } from "./AbstractMagicItemEntry.js";
+import { AbstractMagicItemEntry } from "./abstract-magic-item-entry.js";
 import { NumberUtils } from "../utils/number.js";
 
 export class MagicItemSpell extends AbstractMagicItemEntry {

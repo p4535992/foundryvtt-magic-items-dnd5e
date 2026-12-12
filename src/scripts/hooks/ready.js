@@ -5,7 +5,7 @@
 
 import { markModuleReady, moduleApi } from "../api.js";
 import { MODULE_ID, MODULE_PATH } from "../constants.js";
-import { MagicItemActor } from "../magicitemactor.js";
+import { MagicItemActor } from "../magic-item-actor.js";
 import { registerModuleSocket } from "../module-registry.js";
 import { moduleSocket } from "../socket/module-socket.js";
 import { showWelcomeMessage } from "../welcome.js";

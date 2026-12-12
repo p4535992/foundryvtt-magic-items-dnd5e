@@ -1,12 +1,12 @@
 import { MAGICITEMS } from "../config.js";
 import CONSTANTS from "../constants.js";
-import Logger from "../lib/Logger.js";
+import Logger from "../lib/legacy-logger.js";
 import { RetrieveHelpers } from "../lib/retrieve-helpers.js";
 import { MagicItemHelpers } from "../magic-item-helpers.js";
-import { OwnedMagicItemFeat } from "../magic-item-owned-entry/OwnedMagicItemFeat.js";
-import { OwnedMagicItemSpell } from "../magic-item-owned-entry/OwnedMagicItemSpell.js";
-import { OwnedMagicItemTable } from "../magic-item-owned-entry/OwnedMagicItemTable.js";
-import { MagicItem } from "./MagicItem.js";
+import { OwnedMagicItemFeat } from "../magic-item-owned-entry/owned-magic-item-feat.js";
+import { OwnedMagicItemSpell } from "../magic-item-owned-entry/owned-magic-item-spell.js";
+import { OwnedMagicItemTable } from "../magic-item-owned-entry/owned-magic-item-table.js";
+import { MagicItem } from "./magic-item.js";
 
 export class OwnedMagicItem extends MagicItem {
   constructor(item, actor, magicItemActor, flagsData) {

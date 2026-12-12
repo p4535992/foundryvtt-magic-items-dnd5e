@@ -4,7 +4,7 @@
  */
 
 import CONSTANTS from "./constants.js";
-import Logger from "./lib/Logger.js";
+import Logger from "./lib/legacy-logger.js";
 import { isEmptyObject } from "./lib/lib.js";
 import { MagicItemHelpers } from "./magic-item-helpers.js";
 

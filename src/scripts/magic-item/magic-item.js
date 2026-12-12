@@ -1,8 +1,8 @@
 import { MAGICITEMS } from "../config.js";
 import { RetrieveHelpers } from "../lib/retrieve-helpers.js";
-import { MagicItemFeat } from "../magic-item-entry/MagicItemFeat.js";
-import { MagicItemSpell } from "../magic-item-entry/MagicItemSpell.js";
-import { MagicItemTable } from "../magic-item-entry/MagicItemTable.js";
+import { MagicItemFeat } from "../magic-item-entry/magic-item-feat.js";
+import { MagicItemSpell } from "../magic-item-entry/magic-item-spell.js";
+import { MagicItemTable } from "../magic-item-entry/magic-item-table.js";
 import { MagicItemHelpers } from "../magic-item-helpers.js";
 import { NumberUtils } from "../utils/number.js";
 

@@ -1,5 +1,5 @@
 import CONSTANTS from "../constants.js";
-import Logger from "./Logger.js";
+import Logger from "./legacy-logger.js";
 import { RetrieveHelpers } from "./retrieve-helpers.js";
 
 // =========================================================================================

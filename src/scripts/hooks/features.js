@@ -4,10 +4,10 @@
  */
 
 import CONSTANTS, { MODULE_ID, MODULE_PATH } from "../constants.js";
-import { MagicItem } from "../magic-item/MagicItem.js";
-import { MagicItemActor } from "../magicitemactor.js";
-import { MagicItemSheet } from "../magicitemsheet.js";
-import { MagicItemTab } from "../magicItemtab.js";
+import { MagicItem } from "../magic-item/magic-item.js";
+import { MagicItemActor } from "../magic-item-actor.js";
+import { MagicItemSheet } from "../magic-item-sheet.js";
+import { MagicItemTab } from "../magic-item-tab.js";
 import { migration } from "../migration.js";
 
 /** Tidy 5e Sheets API captured when the module announces readiness. */

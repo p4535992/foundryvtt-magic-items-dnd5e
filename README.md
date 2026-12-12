@@ -206,6 +206,9 @@ Node test suite, the production build and the distribution check.
   configured HTML-based parser cannot read.
 - TypeDoc reports missing documentation as warnings instead of errors while the inherited runtime is documented
   incrementally.
+- Source files under `src/` follow the template's lowercase-with-hyphens rule; the language files keep Foundry locale
+  identifiers such as `pt-BR.json` and `zh_SIMPLIFIED.json` because `src/module.json` and the Foundry language picker
+  reference them by locale code.
 
 ## [Changelog](./CHANGELOG.md)
 

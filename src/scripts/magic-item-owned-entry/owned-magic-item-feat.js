@@ -1,4 +1,4 @@
-import { AbstractOwnedMagicItemEntry } from "./AbstractOwnedMagicItemEntry.js";
+import { AbstractOwnedMagicItemEntry } from "./abstract-owned-magic-item-entry.js";
 import { MagicItemHelpers } from "../magic-item-helpers.js";
 
 export class OwnedMagicItemFeat extends AbstractOwnedMagicItemEntry {

@@ -1,5 +1,5 @@
 import CONSTANTS from "./constants.js";
-import Logger from "./lib/Logger.js";
+import Logger from "./lib/legacy-logger.js";
 import { isRealNumber, isEmptyObject } from "./lib/lib.js";
 
 export class MagicItemHelpers {

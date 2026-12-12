@@ -1,5 +1,5 @@
 import CONSTANTS from "./constants.js";
-import { MagicItem } from "./magic-item/MagicItem.js";
+import { MagicItem } from "./magic-item/magic-item.js";
 
 const magicItemTabs = [];
 

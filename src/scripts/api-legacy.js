@@ -4,9 +4,9 @@
  */
 
 import CONSTANTS from "./constants.js";
-import Logger from "./lib/Logger.js";
+import Logger from "./lib/legacy-logger.js";
 import { RetrieveHelpers } from "./lib/retrieve-helpers.js";
-import { MagicItemActor } from "./magicitemactor.js";
+import { MagicItemActor } from "./magic-item-actor.js";
 
 /**
  * Create a new API class and export it as default

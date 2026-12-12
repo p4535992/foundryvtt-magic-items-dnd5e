@@ -1,6 +1,6 @@
 import { MAGICITEMS } from "../config.js";
 import { MagicItemHelpers } from "../magic-item-helpers.js";
-import { AbstractMagicItemEntry } from "./AbstractMagicItemEntry.js";
+import { AbstractMagicItemEntry } from "./abstract-magic-item-entry.js";
 
 export class MagicItemFeat extends AbstractMagicItemEntry {
   constructor(data) {

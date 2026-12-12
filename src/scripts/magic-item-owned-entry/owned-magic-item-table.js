@@ -1,4 +1,4 @@
-import { AbstractOwnedMagicItemEntry } from "./AbstractOwnedMagicItemEntry.js";
+import { AbstractOwnedMagicItemEntry } from "./abstract-owned-magic-item-entry.js";
 
 export class OwnedMagicItemTable extends AbstractOwnedMagicItemEntry {
   async roll() {

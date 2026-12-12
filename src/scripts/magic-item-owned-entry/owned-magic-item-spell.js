@@ -1,6 +1,6 @@
-import Logger from "../lib/Logger.js";
-import { MagicItemUpcastDialog } from "../magicitemupcastdialog.js";
-import { AbstractOwnedMagicItemEntry } from "./AbstractOwnedMagicItemEntry.js";
+import Logger from "../lib/legacy-logger.js";
+import { MagicItemUpcastDialog } from "../magic-item-upcast-dialog.js";
+import { AbstractOwnedMagicItemEntry } from "./abstract-owned-magic-item-entry.js";
 import { MagicItemHelpers } from "../magic-item-helpers.js";
 
 export class OwnedMagicItemSpell extends AbstractOwnedMagicItemEntry {

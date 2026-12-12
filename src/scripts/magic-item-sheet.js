@@ -1,8 +1,8 @@
 import CONSTANTS from "./constants.js";
 import { MagicItemHelpers } from "./magic-item-helpers.js";
 import { RetrieveHelpers } from "./lib/retrieve-helpers.js";
-import { MagicItemActor } from "./magicitemactor.js";
-import Logger from "./lib/Logger.js";
+import { MagicItemActor } from "./magic-item-actor.js";
+import Logger from "./lib/legacy-logger.js";
 
 const magicItemSheets = [];
 

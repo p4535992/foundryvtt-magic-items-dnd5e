@@ -1,13 +1,20 @@
+/**
+ * Declare the domain option sets shared by the Magic Items sheets and API.
+ * @module
+ */
+
+import { translationKey } from "./constants.js";
+
 export const MAGICITEMS = {};
 
 MAGICITEMS.actors = [];
 
 MAGICITEMS.rechargeUnits = {
-  r1: "MAGICITEMS.RechargeUnitDaily",
-  r2: "MAGICITEMS.RechargeUnitDawn",
-  r3: "MAGICITEMS.RechargeUnitSunset",
-  r4: "MAGICITEMS.RechargeUnitShortRest",
-  r5: "MAGICITEMS.RechargeUnitLongRest",
+  r1: translationKey("RechargeUnitDaily"),
+  r2: translationKey("RechargeUnitDawn"),
+  r3: translationKey("RechargeUnitSunset"),
+  r4: translationKey("RechargeUnitShortRest"),
+  r5: translationKey("RechargeUnitLongRest"),
 };
 
 MAGICITEMS.DAILY = "r1";
@@ -17,30 +24,30 @@ MAGICITEMS.SHORT_REST = "r4";
 MAGICITEMS.LONG_REST = "r5";
 
 MAGICITEMS.rechargeTypes = {
-  t1: "MAGICITEMS.RechargeTypeNumeric",
-  t2: "MAGICITEMS.RechargeTypeFormula",
-  t3: "MAGICITEMS.RechargeTypeFull",
+  t1: translationKey("RechargeTypeNumeric"),
+  t2: translationKey("RechargeTypeFormula"),
+  t3: translationKey("RechargeTypeFull"),
 };
 
 MAGICITEMS.destroyChecks = {
-  d1: "MAGICITEMS.DestroyCheckAlways",
-  d2: "MAGICITEMS.DestroyCheck1D20",
-  d3: "MAGICITEMS.DestroyCheckCustomDC",
+  d1: translationKey("DestroyCheckAlways"),
+  d2: translationKey("DestroyCheck1D20"),
+  d3: translationKey("DestroyCheckCustomDC"),
 };
 
 MAGICITEMS.destroyTypes = {
-  dt1: "MAGICITEMS.JusDestroyType",
-  dt2: "MAGICITEMS.LoosePowersType",
+  dt1: translationKey("JusDestroyType"),
+  dt2: translationKey("LoosePowersType"),
 };
 
 MAGICITEMS.chargeTypes = {
-  c1: "MAGICITEMS.ChargeTypeWholeItem",
-  c2: "MAGICITEMS.ChargeTypePerSpells",
+  c1: translationKey("ChargeTypeWholeItem"),
+  c2: translationKey("ChargeTypePerSpells"),
 };
 
 MAGICITEMS.effects = {
-  e1: "MAGICITEMS.EffectTypeConsume",
-  e2: "MAGICITEMS.EffectTypeDestroy",
+  e1: translationKey("EffectTypeConsume"),
+  e2: translationKey("EffectTypeDestroy"),
 };
 
 MAGICITEMS.CHARGE_TYPE_WHOLE_ITEM = "c1";
@@ -51,9 +58,9 @@ MAGICITEMS.FORMULA_RECHARGE = "t2";
 MAGICITEMS.FORMULA_FULL = "t3";
 
 MAGICITEMS.tableUsages = {
-  u1: "MAGICITEMS.TableUsageAsSpell",
-  u2: "MAGICITEMS.TableUsageAsFeat",
-  u3: "MAGICITEMS.TableUsageTriggerOnUsage",
+  u1: translationKey("TableUsageAsSpell"),
+  u2: translationKey("TableUsageAsFeat"),
+  u3: translationKey("TableUsageTriggerOnUsage"),
 };
 
 MAGICITEMS.TABLE_USAGE_AS_SPELL = "u1";

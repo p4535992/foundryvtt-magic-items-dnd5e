@@ -1,5 +1,5 @@
-import CONSTANTS from "./constants/constants";
-import Logger from "./lib/Logger";
+import CONSTANTS from "./constants.js";
+import Logger from "./lib/Logger.js";
 import { isRealNumber, isEmptyObject } from "./lib/lib.js";
 
 export class MagicItemHelpers {
@@ -106,7 +106,7 @@ export class MagicItemHelpers {
     let updateItem = false;
     if (!isEmptyObject(itemFlag)) {
       if (!isEmptyObject(itemFlag.spells)) {
-        for (const [key, spell] of Object.entries(itemFlag.spells)) {
+        for (const [, spell] of Object.entries(itemFlag.spells)) {
           Logger.info(`Updating spell ${spell.name}`);
           Logger.debug("", spell);
           const entity = await MagicItemHelpers.fetchEntity(spell);
@@ -128,7 +128,7 @@ export class MagicItemHelpers {
       }
 
       if (!isEmptyObject(itemFlag.feats)) {
-        for (const [key, feat] of Object.entries(itemFlag.feats)) {
+        for (const [, feat] of Object.entries(itemFlag.feats)) {
           Logger.info(`Updating feat ${feat.name}`);
           Logger.debug("", feat);
           const entity = await MagicItemHelpers.fetchEntity(feat);

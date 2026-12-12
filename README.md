@@ -1,7 +1,7 @@
 # Module no longer in active development. Should you want to continue development, feel free to contact me via GitHub or Discord.
 
-
 # FoundryVTT - Magic Items
+
 ![](https://img.shields.io/endpoint?url=https%3A%2F%2Ffoundryshields.com%2Fversion%3Fstyle%3Dflat%26url%3Dhttps%3A%2F%2Fgithub.com%2FPwQt%2Fmagic-items-2%2Freleases%2Flatest%2Fdownload%2Fmodule.json)
 ![](https://img.shields.io/endpoint?url=https%3A%2F%2Ffoundryshields.com%2Fsystem%3FnameType%3Dfoundry%26showVersion%3D1%26style%3Dflat%26url%3Dhttps%3A%2F%2Fgithub.com%2FPwQt%2Fmagic-items-2%2Freleases%2Flatest%2Fdownload%2Fmodule.json)
 ![](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Fmagicitems&colorB=blueviolet)
@@ -10,8 +10,7 @@
 ![GitHub Downloads (specific asset, latest release)](https://img.shields.io/github/downloads/pwqt/magic-items-2/latest/module.zip)
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/pwqt/magic-items-2/total)
 
-
-This module for Foundry VTT and specific for the **DnD5e system**, adds the ability to create magical items with spells or feats that belong to the item itself, such as staffs or 
+This module for Foundry VTT and specific for the **DnD5e system**, adds the ability to create magical items with spells or feats that belong to the item itself, such as staffs or
 magic wands, which will be automatically inherited from the character who owns the item.
 
 ---
@@ -21,11 +20,13 @@ An official continuation of [Magic Items](https://gitlab.com/riccisi/foundryvtt-
 If you have an issue that requires quick contact, I've created a [Discord](https://discord.gg/58s7xnNC4j) community.
 
 ---
+
 If you wish to buy me a coffee, follow this link:
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J3J6UHCX0)
 
 ## D&D 4 Upgrade
+
 Last working version for D&D 4.x is [5.0.0-beta.2](https://github.com/PwQt/magic-items-2/releases/tag/5.0.0-beta.2)
 
 ## Translation
@@ -36,7 +37,6 @@ You can now publicly help with translation on Weblate.
 <img src="https://hosted.weblate.org/widget/magic-items/287x66-grey.png" alt="Translation status" />
 </a>
 
-
 ## Installation
 
 You can download the module from [Foundry package listing](https://foundryvtt.com/packages/magicitems).
@@ -44,45 +44,50 @@ You can download the module from [Foundry package listing](https://foundryvtt.co
 It's always easiest to install modules from the in game add-on browser.
 
 To install this module manually:
+
 1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
 2.  Click "Install Module"
 3.  In the "Manifest URL" field, paste the following url:
-`https://github.com/PwQt/magic-items-2/releases/latest/download/module.json`
+    `https://github.com/PwQt/magic-items-2/releases/latest/download/module.json`
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
 ## Usage Instructions
 
-1) Once activated, a new tab named 'Magic Item' will be available for each items of type 'weapon', 'equipment' or 'consumable'.  
-2) In this tab, you can drag spells from a compendium and configure its consumption which will be subtracted from the total number of charges each time the spell is used.  
-3) It is also possible to configure the max number of charges, if they can be can be recharged and when, and if the item will be destroyed when the charges reach 0.
+1. Once activated, a new tab named 'Magic Item' will be available for each items of type 'weapon', 'equipment' or 'consumable'.
+2. In this tab, you can drag spells from a compendium and configure its consumption which will be subtracted from the total number of charges each time the spell is used.
+3. It is also possible to configure the max number of charges, if they can be can be recharged and when, and if the item will be destroyed when the charges reach 0.
 
 <div align="center">
 
 ![example0](/wiki/example0.png?raw=true)
+
 </div>
 
 Using combinations of these parameters is possible to create, for example:
 
-* A legendary staff equipped with great thaumaturgical spells
+- A legendary staff equipped with great thaumaturgical spells
 
 <div align="center">
 
 ![example1](/wiki/example1.png?raw=true)
+
 </div>
 
-* A globe with a perennial light spell.
+- A globe with a perennial light spell.
 
 <div align="center">
 
 ![example2](/wiki/example2.png?raw=true)
+
 </div>
 
-* A scroll with a powerful necromantic spell that dissolves once pronounced.
+- A scroll with a powerful necromantic spell that dissolves once pronounced.
 
 <div align="center">
 
 ![example3](/wiki/example3.png?raw=true)
+
 </div>
 
 In addition to spells, it is also possible to assign feats to the items, or combinations of both:
@@ -90,19 +95,22 @@ In addition to spells, it is also possible to assign feats to the items, or comb
 <div align="center">
 
 ![example5](/wiki/example5.png?raw=true)
+
 </div>
 
-When a character is equipped with one or more magical objects, within his sheet in the spellbook/features section, 
+When a character is equipped with one or more magical objects, within his sheet in the spellbook/features section,
 a set of inherited spells/feats divided by item will be displayed after his owned items:
 
 <div align="center">
 
 ![example4](/wiki/example4.png?raw=true)
+
 </div>
 
 <div align="center">
 
 ![example6](/wiki/example6.png?raw=true)
+
 </div>
 
 From here you can cast spells or use feats provided by the items and monitor the consumption/recharges.
@@ -114,68 +122,90 @@ You can move the Display of the Spells/Feats up to the top of the sheet in setti
 All informations about the api and the sheet integration can be found here [API](./wiki/api.md)
 
 ## Compatibility
-| **Name** | **Compatibility** | **Additional information** |
-|----------|:-----------------:|----------------------------|
-|Legacy DnD 5e sheet|✔️||
-|DND5e 3.0 Sheet|✔️|released in 1.6.0|
-|[Compact DnDBeyond-like 5e Character Sheet](https://github.com/eastcw/foundryvtt-compactBeyond5eSheet)|:interrobang:|Works, but doesn't show in Actions tab.|
-|[Tidy 5e Sheet Rewrite](https://github.com/kgar/foundry-vtt-tidy-5e-sheets/)|✔️||
 
-# Build
+| **Name**                                                                                               | **Compatibility** | **Additional information**              |
+| ------------------------------------------------------------------------------------------------------ | :---------------: | --------------------------------------- |
+| Legacy DnD 5e sheet                                                                                    |        ✔️         |                                         |
+| DND5e 3.0 Sheet                                                                                        |        ✔️         | released in 1.6.0                       |
+| [Compact DnDBeyond-like 5e Character Sheet](https://github.com/eastcw/foundryvtt-compactBeyond5eSheet) |   :interrobang:   | Works, but doesn't show in Actions tab. |
+| [Tidy 5e Sheet Rewrite](https://github.com/kgar/foundry-vtt-tidy-5e-sheets/)                           |        ✔️         |                                         |
 
-## Install all packages
+# Development
+
+## Requirements
+
+- Node.js `>=24.14.1 <25` and npm `11.9.0`, as declared in `package.json`.
+- A local Foundry VTT installation for `npm run link`, `npm run hot` and `npm run foundry`.
+
+## Install dependencies
 
 ```bash
 npm install
 ```
 
-### dev
+`npm install` also installs the repository Git hooks from `.githooks`, so staged files are formatted before each commit.
 
-`dev` will let you develop you own code with hot reloading on the browser
+## Project layout
+
+| Path                     | Purpose                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| `src/module.js`          | Runtime entry point loaded by Foundry.                                        |
+| `src/module.json`        | Module manifest; its `id` and `version` drive the build and the package name. |
+| `src/scripts/`           | Flat JavaScript sources, hooks, applications, socket and legacy runtime.      |
+| `src/lang/`              | Localization files; the build replaces the `__MODULE_ID__` root namespace.    |
+| `src/templates/`         | Handlebars templates copied into the distribution.                            |
+| `src/styles/module.scss` | Single stylesheet entry compiled to `styles/module.css`.                      |
+| `src/assets/`            | Icons and the bundled Babele compendium translations.                         |
+| `packs-src/`             | Unpacked compendium sources compiled into `packs/`.                           |
+| `build/`                 | Build, pack, release, link and validation tooling.                            |
+| `tests/`                 | Node test suite executed with `node --test`.                                  |
+| `wiki/`                  | Developer documentation shipped inside the release archive.                   |
+
+## Local Foundry configuration
+
+Copy `foundryconfig.example.json` to `foundryconfig.json` and set `dataPath` and the version entry that matches your
+installation. The file is ignored by Git.
+
+## npm scripts
+
+| Script                    | Purpose                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev`             | Build the module into `dist/magicitems` for local testing.                   |
+| `npm run watch`           | Rebuild on change; reload Foundry to pick up the new bundle.                 |
+| `npm run hot`             | Serve `src` through Vite against a previously linked build.                  |
+| `npm run build`           | Production build of the installable module.                                  |
+| `npm run stage`           | Build a release candidate with the development lock file kept.               |
+| `npm run link`            | Link `dist/magicitems` into the configured Foundry `Data/modules` directory. |
+| `npm run foundry`         | Launch the locally configured Foundry installation.                          |
+| `npm run pack`            | Compile `packs-src` into the declared compendium packs.                      |
+| `npm run unpack`          | Extract the compiled packs back into `packs-src`.                            |
+| `npm run lint`            | Run ESLint and the JSON/manifest source contract.                            |
+| `npm run lint:fix`        | Apply the ESLint autofixes.                                                  |
+| `npm run format`          | Format the repository with Prettier.                                         |
+| `npm run test`            | Run the Node test suite.                                                     |
+| `npm run types:check`     | Generate declarations and validate the public types.                         |
+| `npm run docs`            | Generate the TypeDoc reference in `.generated/reference`.                    |
+| `npm run check`           | Run the complete quality gate described below.                               |
+| `npm run release:prepare` | Produce the release archive and checksums.                                   |
+| `npm run verify:package`  | Verify a prepared release archive.                                           |
+
+## Quality gate
 
 ```bash
-npm run dev
+npm run check
 ```
 
-## npm build scripts
+The gate runs ESLint, the JSON and manifest source contract, Prettier, the TypeScript declaration checks, TypeDoc, the
+Node test suite, the production build and the distribution check.
 
-### build
+## Known deviations from the template baseline
 
-`build` will build and set up a symlink between `dist` and your `dataPath`.
-
-```bash
-npm run build
-```
-
-### build-watch
-
-`build-watch` will build and watch for changes, rebuilding automatically.
-
-```bash
-npm run build-watch
-```
-
-### prettier-format
-
-`prettier-format` launch the prettier plugin based on the configuration [here](./.prettierrc)
-
-```bash
-npm run-script prettier-format
-```
-
-### lint and lint:fix
-
-`lint` launch the eslint process based on the configuration [here](./.eslintrc.json)
-
-```bash
-npm run-script lint
-```
-
-`lint:fix` launch the eslint process with the fix argument
-
-```bash
-npm run-script lint:fix
-```
+- The runtime keeps its historical `magicitems` translation namespace, `flags.magicitems` document paths and
+  `.magicitems` CSS class names, so renaming the package does not rewrite that legacy content.
+- `src/templates/magic-item-tab.hbs` is excluded from Prettier because it uses Handlebars mustache attributes that the
+  configured HTML-based parser cannot read.
+- TypeDoc reports missing documentation as warnings instead of errors while the inherited runtime is documented
+  incrementally.
 
 ## [Changelog](./CHANGELOG.md)
 

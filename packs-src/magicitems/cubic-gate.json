@@ -1,0 +1,190 @@
+{
+  "name": "Cubic Gate",
+  "type": "consumable",
+  "system": {
+    "description": {
+      "value": "<p><em>Wondrous item</em></p>\n<p>This cube is 3 inches across and radiates palpable magical energy. The six sides of the cube are each keyed to a different plane of existence, one of which is the Material Plane. The other sides are linked to planes determined by the GM.</p>\n<p>You can use an action to press one side of the cube to cast the @Compendium[dnd5e.spells.XbwGq5kDJNvAxNXV]{Gate} spell with it, opening a portal to the plane keyed to that side. Alternatively, if you use an action to press one side twice, you can cast the @Compendium[dnd5e.spells.J6Jpw5XzB5aTeqnz]{Plane Shift} spell (save DC 17) with the cube and transport the targets to the plane keyed to that side.</p>\n<p>The cube has 3 charges. Each use of the cube expends 1 charge. The cube regains 1d3 expended charges daily at dawn.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "DMG pg. 160"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0.1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 40000,
+      "denomination": "gp"
+    },
+    "attuned": false,
+    "equipped": false,
+    "rarity": "legendary",
+    "identified": true,
+    "activation": {
+      "type": "action",
+      "cost": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "target": {
+      "value": "",
+      "width": null,
+      "units": "",
+      "type": "",
+      "prompt": true
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": ""
+    },
+    "uses": {
+      "value": 3,
+      "max": "3",
+      "per": "day",
+      "autoDestroy": false,
+      "recovery": "",
+      "prompt": true
+    },
+    "consume": {
+      "type": "",
+      "target": "",
+      "amount": null,
+      "scale": false
+    },
+    "ability": "",
+    "actionType": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    },
+    "attack": {
+      "bonus": "",
+      "flat": false
+    },
+    "container": null,
+    "attunement": "",
+    "cover": null,
+    "crewed": false,
+    "enchantment": null,
+    "summons": null,
+    "magicalBonus": null,
+    "properties": []
+  },
+  "flags": {
+    "magicitems": {
+      "enabled": true,
+      "equipped": false,
+      "attuned": false,
+      "charges": "3",
+      "chargeType": "c1",
+      "destroy": false,
+      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
+      "destroyDC": "0",
+      "rechargeable": true,
+      "recharge": "1d3",
+      "rechargeType": "t2",
+      "rechargeUnit": "r2",
+      "sorting": "l",
+      "spells": {
+        "0": {
+          "id": "J6Jpw5XzB5aTeqnz",
+          "name": "Plane Shift",
+          "pack": "dnd5e.spells",
+          "img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
+          "baseLevel": "7",
+          "level": "7",
+          "consumption": "1",
+          "upcast": "7",
+          "upcastCost": "1",
+          "flatDc": true,
+          "dc": "17",
+          "componentsVSM": "V, S, M",
+          "componentsALL": [
+            {
+              "abbr": "V",
+              "label": "Verbal"
+            },
+            {
+              "abbr": "S",
+              "label": "Somatic"
+            },
+            {
+              "abbr": "M",
+              "label": "Material"
+            }
+          ]
+        },
+        "1": {
+          "id": "XbwGq5kDJNvAxNXV",
+          "name": "Gate",
+          "pack": "dnd5e.spells",
+          "img": "icons/magic/symbols/runes-star-pentagon-orange.webp",
+          "baseLevel": "9",
+          "level": "9",
+          "consumption": "1",
+          "upcast": "9",
+          "upcastCost": "1",
+          "flatDc": false,
+          "componentsVSM": "V, S, M",
+          "componentsALL": [
+            {
+              "abbr": "V",
+              "label": "Verbal"
+            },
+            {
+              "abbr": "S",
+              "label": "Somatic"
+            },
+            {
+              "abbr": "M",
+              "label": "Material"
+            },
+            {
+              "abbr": "C",
+              "label": "Concentration",
+              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
+              "tag": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "img": "icons/commodities/treasure/token-engraved-blue.webp",
+  "effects": [],
+  "_stats": {
+    "coreVersion": "12.331",
+    "systemId": null,
+    "systemVersion": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  },
+  "folder": null,
+  "_id": "nyCtvbIkf2SbER9D",
+  "_key": "!items!nyCtvbIkf2SbER9D"
+}

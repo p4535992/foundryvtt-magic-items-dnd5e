@@ -2,17 +2,18 @@ import Logger from "./Logger.js";
 
 export class RetrieveHelpers {
   /**
-   *
-   * @param {options}
-   * @param {string} [options.documentName]
-   * @param {string} [options.documentId]
-   * @param {("User"|"Folder"|"Actor"|"Item"|"Scene"|"Combat"|"JournalEntry"|"Macro"|"Playlist"|"RollTable"|"Cards"|"ChatMessage"|"Setting"|"FogExploration")} [options.collection]
-   * @param {string} [options.documentPack]
-   * @param {boolean} [options.ignoreError=false]
+   * Resolve the UUID of a document from a world collection or a compendium pack.
+   * @param {object} options
+   * @param {string} [options.documentName] Name the document must match when it is not resolved by id.
+   * @param {string} [options.documentId] Identifier of the document to resolve.
+   * @param {string} [options.documentCollectionType] World collection to search, such as `Item`.
+   * @param {string} [options.documentPack] Compendium pack to search when no world collection matches.
+   * @param {boolean} [options.ignoreError=false] Report a missing pack instead of throwing.
+   * @returns {string | null} The resolved UUID, or `null` when nothing matched.
    */
   static retrieveUuid({ documentName, documentId, documentCollectionType, documentPack, ignoreError = false }) {
     let uuid = null;
-    if (documentCollectionType || pack === "world") {
+    if (documentCollectionType || documentPack === "world") {
       const collection = game.collections.get(documentCollectionType);
       if (!collection) {
         // DO NOTHING
@@ -88,7 +89,7 @@ export class RetrieveHelpers {
     if (RetrieveHelpers.stringIsUuid(target)) {
       return target;
     }
-    const document = getDocument(target);
+    const document = RetrieveHelpers.getDocument(target);
     return document?.uuid ?? false;
   }
 
@@ -717,7 +718,7 @@ export class RetrieveHelpers {
     return targetTmp;
   }
 
-  static getPlaylistSoundPathSync(target, ignoreError = false, ignoreName = true) {
+  static getPlaylistSoundPathSync(target, ignoreError = false, _ignoreName = true) {
     let targetTmp = target;
     if (!targetTmp) {
       throw Logger.error(`PlaylistSound is undefined`, true, targetTmp);
@@ -768,7 +769,7 @@ export class RetrieveHelpers {
     return targetTmp.path;
   }
 
-  static async getPlaylistSoundPathAsync(target, ignoreError = false, ignoreName = true) {
+  static async getPlaylistSoundPathAsync(target, ignoreError = false, _ignoreName = true) {
     let targetTmp = target;
     if (!targetTmp) {
       throw Logger.error(`PlaylistSound is undefined`, true, targetTmp);

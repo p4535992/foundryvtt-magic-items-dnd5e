@@ -1,8 +1,7 @@
-import Logger from "../lib/Logger";
-import { MagicItemUpcastDialog } from "../magicitemupcastdialog";
-import { AbstractOwnedMagicItemEntry } from "./AbstractOwnedMagicItemEntry";
-import { MagicItemHelpers } from "../magic-item-helpers";
-import { RetrieveHelpers } from "../lib/retrieve-helpers";
+import Logger from "../lib/Logger.js";
+import { MagicItemUpcastDialog } from "../magicitemupcastdialog.js";
+import { AbstractOwnedMagicItemEntry } from "./AbstractOwnedMagicItemEntry.js";
+import { MagicItemHelpers } from "../magic-item-helpers.js";
 
 export class OwnedMagicItemSpell extends AbstractOwnedMagicItemEntry {
   async roll() {

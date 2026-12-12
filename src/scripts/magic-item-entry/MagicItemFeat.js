@@ -1,19 +1,16 @@
-import { MAGICITEMS } from "../config";
-import Logger from "../lib/Logger";
-import { RetrieveHelpers } from "../lib/retrieve-helpers";
-import { MagicItemHelpers } from "../magic-item-helpers";
-import { AbstractMagicItemEntry } from "./AbstractMagicItemEntry";
+import { MAGICITEMS } from "../config.js";
+import { MagicItemHelpers } from "../magic-item-helpers.js";
+import { AbstractMagicItemEntry } from "./AbstractMagicItemEntry.js";
 
 export class MagicItemFeat extends AbstractMagicItemEntry {
   constructor(data) {
     super(data);
     this.effect = this.effect ? this.effect : "e1";
-    this.featAction = this.featAction;
   }
 
   consumptionLabel() {
     return this.effect === "e1"
-      ? `${game.i18n.localize("MAGICITEMS.SheetConsumptionConsume")}: ${this.consumption}`
+      ? `${game.i18n.localize("magicitems.SheetConsumptionConsume")}: ${this.consumption}`
       : game.i18n.localize(`MAGICITEMS.SheetConsumptionDestroy`);
   }
 

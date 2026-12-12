@@ -1,5 +1,5 @@
 import { MAGICITEMS } from "./config.js";
-import CONSTANTS from "./constants/constants.js";
+import CONSTANTS from "./constants.js";
 import Logger from "./lib/Logger.js";
 import { RetrieveHelpers } from "./lib/retrieve-helpers.js";
 import { MagicItemHelpers } from "./magic-item-helpers.js";
@@ -257,7 +257,7 @@ export class MagicItemActor {
   rollByName(magicItemName, itemName) {
     let found = this.items.filter((item) => item.name === magicItemName);
     if (!found.length) {
-      Logger.warn(game.i18n.localize("MAGICITEMS.WarnNoMagicItem") + itemName, true);
+      Logger.warn(game.i18n.localize("magicitems.WarnNoMagicItem") + itemName, true);
       return;
     }
     let item = found[0];
@@ -305,7 +305,7 @@ export class MagicItemActor {
         magicItemParent,
         `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.DEFAULT}`,
       );
-      let updateItem = {};
+      let updateItem;
       if (defaultReference) {
         const defaultItem = await RetrieveHelpers.getItemAsync(defaultReference);
         const defaultDataFlags = foundry.utils.getProperty(defaultItem, `flags.${CONSTANTS.MODULE_ID}`);

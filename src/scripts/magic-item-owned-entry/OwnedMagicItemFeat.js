@@ -1,5 +1,5 @@
-import { AbstractOwnedMagicItemEntry } from "./AbstractOwnedMagicItemEntry";
-import { MagicItemHelpers } from "../magic-item-helpers";
+import { AbstractOwnedMagicItemEntry } from "./AbstractOwnedMagicItemEntry.js";
+import { MagicItemHelpers } from "../magic-item-helpers.js";
 
 export class OwnedMagicItemFeat extends AbstractOwnedMagicItemEntry {
   async roll() {
@@ -33,7 +33,7 @@ export class OwnedMagicItemFeat extends AbstractOwnedMagicItemEntry {
               user: game.user._id,
               speaker: ChatMessage.getSpeaker({ actor: this.magicItem.actor }),
               content: this.magicItem.formatMessage(
-                `<b>${this.name}</b>: ${game.i18n.localize("MAGICITEMS.SheetConsumptionDestroyMessage")}`,
+                `<b>${this.name}</b>: ${game.i18n.localize("magicitems.SheetConsumptionDestroyMessage")}`,
               ),
             });
 

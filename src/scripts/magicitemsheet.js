@@ -1,5 +1,4 @@
-import { MAGICITEMS } from "./config.js";
-import CONSTANTS from "./constants/constants.js";
+import CONSTANTS from "./constants.js";
 import { MagicItemHelpers } from "./magic-item-helpers.js";
 import { RetrieveHelpers } from "./lib/retrieve-helpers.js";
 import { MagicItemActor } from "./magicitemactor.js";
@@ -209,7 +208,7 @@ export class MagicItemSheet {
     let itemUuid = dataset.itemUuid;
     let itemPack = dataset.itemPack;
 
-    let uuid = null;
+    let uuid;
     if (itemUuid) {
       uuid = itemUuid;
     } else {

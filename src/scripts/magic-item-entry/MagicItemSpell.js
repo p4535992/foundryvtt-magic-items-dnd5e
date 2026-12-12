@@ -1,6 +1,5 @@
-import { AbstractMagicItemEntry } from "./AbstractMagicItemEntry";
-import { NumberUtils } from "../utils/number";
-import Logger from "../lib/Logger";
+import { AbstractMagicItemEntry } from "./AbstractMagicItemEntry.js";
+import { NumberUtils } from "../utils/number.js";
 
 export class MagicItemSpell extends AbstractMagicItemEntry {
   constructor(data) {
@@ -11,8 +10,6 @@ export class MagicItemSpell extends AbstractMagicItemEntry {
     this.upcast = this.upcast ? NumberUtils.parseIntOrGetDefault(this.upcast, 0) : this.level;
     this.upcastCost = this.upcastCost ? NumberUtils.parseIntOrGetDefault(this.upcastCost, 0) : 1;
     this.dc = this.flatDc && this.dc ? this.dc : "";
-    this.componentsVSM = this.componentsVSM;
-    this.componentsALL = this.componentsALL;
     this.atkBonus = this.checkAtkBonus && this.atkBonus ? this.atkBonus : "";
   }
 

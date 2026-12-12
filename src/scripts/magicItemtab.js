@@ -1,6 +1,5 @@
-import CONSTANTS from "./constants/constants.js";
+import CONSTANTS from "./constants.js";
 import { MagicItem } from "./magic-item/MagicItem.js";
-import Logger from "./lib/Logger.js";
 
 const magicItemTabs = [];
 
@@ -129,7 +128,7 @@ export class MagicItemTab {
   }
 
   activateTabManagementListeners() {
-    this.html.find(".magicitems-content").on("change", ":input", (evt) => {
+    this.html.find(".magicitems-content").on("change", ":input", () => {
       this.activate = true;
     });
   }
@@ -160,7 +159,7 @@ export class MagicItemTab {
       if (!magicItem.support(data.type)) {
         return;
       }
-    } catch (err) {
+    } catch {
       return false;
     }
 
@@ -231,17 +230,17 @@ export class MagicItemTab {
     });
 
     magicItem.spells.forEach((spell, idx) => {
-      html.find(`a[data-spell-idx="${idx}"]`).click((evt) => {
+      html.find(`a[data-spell-idx="${idx}"]`).click(() => {
         spell.renderSheet();
       });
     });
     magicItem.feats.forEach((feat, idx) => {
-      html.find(`a[data-feat-idx="${idx}"]`).click((evt) => {
+      html.find(`a[data-feat-idx="${idx}"]`).click(() => {
         feat.renderSheet();
       });
     });
     magicItem.tables.forEach((table, idx) => {
-      html.find(`a[data-table-idx="${idx}"]`).click((evt) => {
+      html.find(`a[data-table-idx="${idx}"]`).click(() => {
         table.renderSheet();
       });
     });

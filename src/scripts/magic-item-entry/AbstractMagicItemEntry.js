@@ -1,7 +1,7 @@
-import CONSTANTS from "../constants/constants";
-import Logger from "../lib/Logger";
-import { RetrieveHelpers } from "../lib/retrieve-helpers";
-import { MagicItemHelpers } from "../magic-item-helpers";
+import CONSTANTS from "../constants.js";
+import Logger from "../lib/Logger.js";
+import { RetrieveHelpers } from "../lib/retrieve-helpers.js";
+import { MagicItemHelpers } from "../magic-item-helpers.js";
 
 export class AbstractMagicItemEntry {
   constructor(data) {
@@ -47,7 +47,7 @@ export class AbstractMagicItemEntry {
         if (entity) {
           resolve(entity);
         } else {
-          Logger.warn(game.i18n.localize("MAGICITEMS.WarnNoMagicItemSpell") + this.name, true);
+          Logger.warn(game.i18n.localize("magicitems.WarnNoMagicItemSpell") + this.name, true);
           reject();
         }
       } else {
@@ -59,7 +59,7 @@ export class AbstractMagicItemEntry {
             if (entity) {
               resolve(entity);
             } else {
-              Logger.warn(game.i18n.localize("MAGICITEMS.WarnNoMagicItemSpell") + this.name, true);
+              Logger.warn(game.i18n.localize("magicitems.WarnNoMagicItemSpell") + this.name, true);
               reject();
             }
           });

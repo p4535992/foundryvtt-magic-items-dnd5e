@@ -151,6 +151,9 @@ Magic item entries are native dnd5e activities, not module-specific flag arrays:
 Entries created through the tab carry `flags.magicitems.entry` and `flags.magicitems.sourceUuid`, which is how the tab
 lists them without touching activities created by hand in the native Activities tab.
 
+The bundled compendiums (`Magic Items`, `Magic Items: Item Feats`, `Magic Items: Item Tables`) use the same layout, so
+an imported item already exposes its entries as activities and its charges as native uses.
+
 # Development
 
 ## Requirements

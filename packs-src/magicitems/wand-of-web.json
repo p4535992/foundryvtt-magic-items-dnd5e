@@ -18,148 +18,148 @@
       "value": 8000,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "uncommon",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "1",
-      "units": "hour"
-    },
-    "target": {
-      "value": "20",
-      "width": null,
-      "units": "ft",
-      "type": "cube",
-      "prompt": true
-    },
-    "range": {
-      "value": 60,
-      "long": null,
-      "units": "ft"
-    },
-    "uses": {
-      "value": 7,
-      "max": "7",
-      "per": "charges",
-      "autoDestroy": false,
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "util",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [],
-      "versatile": "1d4 +1"
-    },
-    "formula": "1d6 +1",
-    "save": {
-      "ability": "dex",
-      "dc": 15,
-      "scaling": "flat"
-    },
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "uncommon",
     "type": {
       "value": "wand",
       "subtype": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
+    "properties": [],
+    "activities": {
+      "No2emzYGsmIc0gop": {
+        "_id": "No2emzYGsmIc0gop",
+        "type": "cast",
+        "name": "Web",
+        "img": "icons/magic/control/debuff-chains-ropes-net-white.webp",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.UJJu9c2UvCzVljiP"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "15",
+            "override": true
+          },
+          "level": 2,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.UJJu9c2UvCzVljiP"
+        }
+      }
     },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "magicalBonus": null,
-    "properties": []
+    "uses": {
+      "spent": 0,
+      "max": "7",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d6 + 1"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "7",
-      "chargeType": "c1",
+      "sorting": "l",
       "destroy": true,
       "destroyCheck": "d2",
-      "destroyType": "dt1",
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d6 + 1",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
-      "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "UJJu9c2UvCzVljiP",
-          "name": "Web",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/control/debuff-chains-ropes-net-white.webp",
-          "baseLevel": "2",
-          "level": "2",
-          "consumption": "1",
-          "upcast": "2",
-          "upcastCost": "1",
-          "flatDc": true,
-          "dc": "15",
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        }
-      }
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed."
     }
   },
   "img": "icons/weapons/staves/staff-simple-green.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "0Qlxfyeg9IFUR8AG",
   "_key": "!items!0Qlxfyeg9IFUR8AG"
 }

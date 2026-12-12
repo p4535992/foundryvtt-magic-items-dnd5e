@@ -18,140 +18,148 @@
       "value": 8000,
       "denomination": "gp"
     },
+    "attunement": "",
     "attuned": false,
     "equipped": false,
-    "rarity": "uncommon",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "",
-      "width": null,
-      "units": "",
-      "type": "",
-      "prompt": true
-    },
-    "range": {
-      "value": 120,
-      "long": null,
-      "units": "ft"
-    },
-    "uses": {
-      "value": 7,
-      "max": "7",
-      "per": "charges",
-      "autoDestroy": false,
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "util",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [
-        ["3d4", "force"],
-        ["3", "force"]
-      ],
-      "versatile": "1d4 +1"
-    },
-    "formula": "1d6 +1",
-    "save": {
-      "ability": "",
-      "dc": null,
-      "scaling": "spell"
-    },
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "uncommon",
     "type": {
       "value": "wand",
       "subtype": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
+    "properties": [],
+    "activities": {
+      "OZuk3xtmfkqRXe2B": {
+        "_id": "OZuk3xtmfkqRXe2B",
+        "type": "cast",
+        "name": "Magic Missile",
+        "img": "icons/magic/fire/projectile-meteor-salvo-light-pink.webp",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": true,
+            "max": "7"
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.41JIhpDyM9Anm7cs"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 1,
+          "properties": ["vocal", "somatic"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.41JIhpDyM9Anm7cs"
+        }
+      }
     },
-    "container": null,
-    "attunement": "",
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "magicalBonus": null,
-    "properties": []
+    "uses": {
+      "spent": 0,
+      "max": "7",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d6 + 1"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": false,
-      "charges": "7",
-      "chargeType": "c1",
-      "destroy": true,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d6 + 1",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
       "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "41JIhpDyM9Anm7cs",
-          "name": "Magic Missile",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/fire/projectile-meteor-salvo-light-pink.webp",
-          "baseLevel": "1",
-          "level": "1",
-          "consumption": "1",
-          "upcast": "7",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            }
-          ]
-        }
-      },
+      "destroy": true,
       "destroyCheck": "d2",
-      "destroyType": "dt1"
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed."
     }
   },
   "img": "icons/weapons/staves/staff-ornate-engraved-blue.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "asPjZFIyF9ekIWhI",
   "_key": "!items!asPjZFIyF9ekIWhI"
 }

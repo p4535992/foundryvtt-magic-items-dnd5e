@@ -18,200 +18,433 @@
       "value": 35000,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "legendary",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "",
-      "width": null,
-      "units": "",
-      "type": "",
-      "prompt": true
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "units": ""
-    },
-    "uses": {
-      "value": 5,
-      "max": "5",
-      "per": "charges",
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "save",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [],
-      "versatile": ""
-    },
-    "formula": "",
-    "save": {
-      "ability": "",
-      "dc": null,
-      "scaling": "flat"
-    },
-    "armor": {
-      "value": 0,
-      "dex": 0,
-      "magicalBonus": null
-    },
-    "hp": {
-      "value": 0,
-      "max": 0,
-      "dt": null,
-      "conditions": ""
-    },
-    "speed": {
-      "value": null,
-      "conditions": ""
-    },
-    "strength": null,
-    "proficient": 0,
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "legendary",
     "type": {
       "value": "trinket",
       "baseItem": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
+    "properties": [],
+    "activities": {
+      "pyHCStCTgkOaTjT3": {
+        "_id": "pyHCStCTgkOaTjT3",
+        "type": "cast",
+        "name": "Gust of Wind",
+        "img": "icons/magic/air/wind-swirl-gray-blue.webp",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.FSMy6VAjDnXY9vWz"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "17",
+            "override": true
+          },
+          "level": 2,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.FSMy6VAjDnXY9vWz"
+        }
+      },
+      "LHbZRE68UcV8Adlm": {
+        "_id": "LHbZRE68UcV8Adlm",
+        "type": "cast",
+        "name": "Wind Wall",
+        "img": "icons/magic/air/fog-gas-smoke-swirling-white.webp",
+        "sort": 100000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.ew6GA8dJy2spQmFW"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "17",
+            "override": true
+          },
+          "level": 3,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.ew6GA8dJy2spQmFW"
+        }
+      },
+      "bdvVmzjnGKpOqGA1": {
+        "_id": "bdvVmzjnGKpOqGA1",
+        "type": "cast",
+        "name": "Chain Lightning",
+        "img": "icons/magic/lightning/bolt-forked-blue.webp",
+        "sort": 200000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "3",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.QbTxN5dWIbYZ4jLU"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "17",
+            "override": true
+          },
+          "level": 6,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.QbTxN5dWIbYZ4jLU"
+        }
+      },
+      "30VBSFe5XskVCfQI": {
+        "_id": "30VBSFe5XskVCfQI",
+        "type": "cast",
+        "name": "Dominate Monster",
+        "img": "icons/magic/air/air-burst-spiral-large-pink.webp",
+        "sort": 300000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.eEpy1ONlXumKS1mp"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "17",
+            "override": true
+          },
+          "level": 8,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.eEpy1ONlXumKS1mp"
+        }
+      }
     },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "properties": []
+    "uses": {
+      "spent": 0,
+      "max": "5",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d4 + 1"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "5",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d4 + 1",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
       "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "FSMy6VAjDnXY9vWz",
-          "name": "Gust of Wind",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/air/wind-swirl-gray-blue.webp",
-          "baseLevel": "2",
-          "level": "2",
-          "consumption": "2",
-          "upcast": "2",
-          "upcastCost": "1",
-          "flatDc": true,
-          "dc": "17"
-        },
-        "1": {
-          "id": "ew6GA8dJy2spQmFW",
-          "name": "Wind Wall",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/air/fog-gas-smoke-swirling-white.webp",
-          "baseLevel": "3",
-          "level": "3",
-          "consumption": "1",
-          "upcast": "3",
-          "upcastCost": "1",
-          "flatDc": true,
-          "dc": "17"
-        },
-        "2": {
-          "id": "QbTxN5dWIbYZ4jLU",
-          "name": "Chain Lightning",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/lightning/bolt-forked-blue.webp",
-          "baseLevel": "6",
-          "level": "6",
-          "consumption": "3",
-          "upcast": "6",
-          "upcastCost": "1",
-          "flatDc": true,
-          "dc": "17"
-        },
-        "3": {
-          "id": "eEpy1ONlXumKS1mp",
-          "name": "Dominate Monster",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/air/air-burst-spiral-large-pink.webp",
-          "baseLevel": "8",
-          "level": "8",
-          "consumption": "2",
-          "upcast": "8",
-          "upcastCost": "1",
-          "flatDc": true,
-          "dc": "17",
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        }
-      }
+      "destroy": false,
+      "destroyCheck": "d1",
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed."
     }
   },
   "img": "icons/equipment/finger/ring-cabochon-silver-gold-red.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "myQAnM4kKOmaIJaJ",
   "_key": "!items!myQAnM4kKOmaIJaJ"
 }

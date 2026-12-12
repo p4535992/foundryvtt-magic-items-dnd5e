@@ -18,398 +18,1124 @@
       "value": 95500,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "veryRare",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "",
-      "width": null,
-      "units": "",
-      "type": "",
-      "prompt": true
-    },
-    "range": {
-      "value": 5,
-      "long": null,
-      "units": "ft"
-    },
-    "uses": {
-      "value": 20,
-      "max": "20",
-      "per": "charges",
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "mwak",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [["1d6 + @mod +2", "bludgeoning"]],
-      "versatile": "1d8 + @mod +2"
-    },
-    "formula": "2d8 +4",
-    "save": {
-      "ability": "",
-      "dc": null,
-      "scaling": "spell"
-    },
-    "armor": {
-      "value": 10
-    },
-    "hp": {
-      "value": 0,
-      "max": 0,
-      "dt": null,
-      "conditions": ""
-    },
-    "properties": ["ver"],
-    "proficient": 0,
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "veryRare",
     "type": {
       "value": "simpleM",
       "baseItem": ""
     },
-    "attack": {
-      "bonus": "2",
-      "flat": false
+    "properties": ["ver"],
+    "activities": {
+      "1KeZTRlsQWS88WRT": {
+        "_id": "1KeZTRlsQWS88WRT",
+        "type": "attack",
+        "name": "Staff of Power",
+        "img": "icons/weapons/staves/staff-skull-brown.webp",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": []
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": 5,
+          "long": null,
+          "units": "ft",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {},
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "attack": {
+          "ability": "",
+          "bonus": "2",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "mwak",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": ["bludgeoning"],
+              "custom": {
+                "enabled": true,
+                "formula": "1d6 + @mod +2"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "9af4BbeRPjIJKdXC": {
+        "_id": "9af4BbeRPjIJKdXC",
+        "type": "cast",
+        "name": "Magic Missile",
+        "img": "icons/magic/fire/projectile-meteor-salvo-light-pink.webp",
+        "sort": 100000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.41JIhpDyM9Anm7cs"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 1,
+          "properties": ["vocal", "somatic"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.41JIhpDyM9Anm7cs"
+        }
+      },
+      "bQBGKChvAyR0UK4e": {
+        "_id": "bQBGKChvAyR0UK4e",
+        "type": "cast",
+        "name": "Levitate",
+        "img": "icons/magic/control/debuff-energy-hold-levitate-pink.webp",
+        "sort": 200000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.MRxldJd6C4bsBo3O"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 2,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.MRxldJd6C4bsBo3O"
+        }
+      },
+      "D0En8RIEzpjsLxBd": {
+        "_id": "D0En8RIEzpjsLxBd",
+        "type": "cast",
+        "name": "Ray of Enfeeblement",
+        "img": "icons/magic/light/beam-rays-teal.webp",
+        "sort": 300000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.ODhLKBxLnvvLOnw1"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 2,
+          "properties": ["vocal", "somatic", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.ODhLKBxLnvvLOnw1"
+        }
+      },
+      "AYM4s7CdAot6yrjR": {
+        "_id": "AYM4s7CdAot6yrjR",
+        "type": "cast",
+        "name": "Fireball",
+        "img": "icons/magic/fire/projectile-fireball-smoke-large-orange.webp",
+        "sort": 400000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "3",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.ztgcdrWPshKRpFd0"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 3,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.ztgcdrWPshKRpFd0"
+        }
+      },
+      "niwbpIXbRs23gvUj": {
+        "_id": "niwbpIXbRs23gvUj",
+        "type": "cast",
+        "name": "Cone of Cold",
+        "img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
+        "sort": 500000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "5",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.RpKjTlYASrfqUPVA"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 5,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.RpKjTlYASrfqUPVA"
+        }
+      },
+      "sPn4yE4glbOQIVhU": {
+        "_id": "sPn4yE4glbOQIVhU",
+        "type": "cast",
+        "name": "Hold Monster",
+        "img": "icons/magic/control/debuff-chains-ropes-red.webp",
+        "sort": 600000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "5",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.l9Ju5KE7bbn3WpTm"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 5,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.l9Ju5KE7bbn3WpTm"
+        }
+      },
+      "NOWRZboA85tsTRqO": {
+        "_id": "NOWRZboA85tsTRqO",
+        "type": "cast",
+        "name": "Lightning Bolt",
+        "img": "icons/magic/lightning/bolt-forked-large-blue.webp",
+        "sort": 700000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "5",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.IyikgTEOTv701jgQ"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 5,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.IyikgTEOTv701jgQ"
+        }
+      },
+      "b1EbUqF1fyhZK0MB": {
+        "_id": "b1EbUqF1fyhZK0MB",
+        "type": "cast",
+        "name": "Wall of Force",
+        "img": "icons/magic/light/beam-rays-magenta-large.webp",
+        "sort": 800000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "5",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.o9ZCvuD2B1OTcubb"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 5,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.o9ZCvuD2B1OTcubb"
+        }
+      },
+      "oP6LqNyfqdM4XAfv": {
+        "_id": "oP6LqNyfqdM4XAfv",
+        "type": "cast",
+        "name": "Globe of Invulnerability",
+        "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-blue.webp",
+        "sort": 900000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "6",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.WmQpxfjZwF3MGUby"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 6,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.WmQpxfjZwF3MGUby"
+        }
+      },
+      "5hKj8RYoSdP9GWik": {
+        "_id": "5hKj8RYoSdP9GWik",
+        "type": "save",
+        "name": "Retributive Strike",
+        "img": "icons/magic/fire/explosion-fireball-large-purple-orange.webp",
+        "sort": 1000000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "0",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "sphere",
+            "size": "30",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.magicitems.magicitem-feats.Item.nrV4PEgY98SCB7KC"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "save": {
+          "ability": ["dex"],
+          "bonus": "",
+          "dc": {
+            "calculation": "",
+            "formula": "17"
+          },
+          "visible": true
+        }
+      }
     },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "magicalBonus": null
+    "uses": {
+      "spent": 0,
+      "max": "20",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "2d8 + 4"
+        }
+      ]
+    },
+    "damage": {
+      "versatile": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": ["bludgeoning"],
+        "custom": {
+          "enabled": true,
+          "formula": "1d8 + @mod +2"
+        },
+        "scaling": {
+          "mode": "",
+          "number": null,
+          "formula": ""
+        }
+      }
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "20",
-      "chargeType": "c1",
+      "sorting": "l",
       "destroy": true,
       "destroyCheck": "d2",
-      "destroyType": "dt2",
-      "destroyFlavorText": "reaches 0 charges: the staff retains its +2 bonus to attack and damage rolls but loses all other properties.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "2d8 + 4",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
-      "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "41JIhpDyM9Anm7cs",
-          "name": "Magic Missile",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/fire/projectile-meteor-salvo-light-pink.webp",
-          "baseLevel": "1",
-          "level": "1",
-          "consumption": "1",
-          "upcast": "1",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            }
-          ]
-        },
-        "1": {
-          "id": "MRxldJd6C4bsBo3O",
-          "name": "Levitate",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/control/debuff-energy-hold-levitate-pink.webp",
-          "baseLevel": "2",
-          "level": "2",
-          "consumption": "2",
-          "upcast": "2",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        },
-        "2": {
-          "id": "ODhLKBxLnvvLOnw1",
-          "name": "Ray of Enfeeblement",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/light/beam-rays-teal.webp",
-          "baseLevel": "2",
-          "level": "2",
-          "consumption": "1",
-          "upcast": "2",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        },
-        "3": {
-          "id": "ztgcdrWPshKRpFd0",
-          "name": "Fireball",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/fire/projectile-fireball-smoke-large-orange.webp",
-          "baseLevel": "3",
-          "level": "3",
-          "consumption": "3",
-          "upcast": "3",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            }
-          ]
-        },
-        "4": {
-          "id": "RpKjTlYASrfqUPVA",
-          "name": "Cone of Cold",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
-          "baseLevel": "5",
-          "level": "5",
-          "consumption": "5",
-          "upcast": "5",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            }
-          ]
-        },
-        "5": {
-          "id": "l9Ju5KE7bbn3WpTm",
-          "name": "Hold Monster",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/control/debuff-chains-ropes-red.webp",
-          "baseLevel": "5",
-          "level": "5",
-          "consumption": "5",
-          "upcast": "5",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        },
-        "6": {
-          "id": "IyikgTEOTv701jgQ",
-          "name": "Lightning Bolt",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/lightning/bolt-forked-large-blue.webp",
-          "baseLevel": "3",
-          "level": "5",
-          "consumption": "5",
-          "upcast": "5",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            }
-          ]
-        },
-        "7": {
-          "id": "o9ZCvuD2B1OTcubb",
-          "name": "Wall of Force",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/light/beam-rays-magenta-large.webp",
-          "baseLevel": "5",
-          "level": "5",
-          "consumption": "5",
-          "upcast": "5",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        },
-        "8": {
-          "id": "WmQpxfjZwF3MGUby",
-          "name": "Globe of Invulnerability",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-blue.webp",
-          "baseLevel": "6",
-          "level": "6",
-          "consumption": "6",
-          "upcast": "6",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        }
-      },
-      "feats": {
-        "0": {
-          "id": "nrV4PEgY98SCB7KC",
-          "name": "Retributive Strike",
-          "pack": "magicitems.magicitem-feats",
-          "img": "icons/magic/fire/explosion-fireball-large-purple-orange.webp",
-          "consumption": "0",
-          "effect": "e2"
-        }
-      }
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: the staff retains its +2 bonus to attack and damage rolls but loses all other properties."
     }
   },
   "img": "icons/weapons/staves/staff-skull-brown.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "UhljLbe06YSkJgO6",
   "_key": "!items!UhljLbe06YSkJgO6"
 }

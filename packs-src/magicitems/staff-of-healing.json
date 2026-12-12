@@ -18,192 +18,338 @@
       "value": 13000,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "veryRare",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "",
-      "width": null,
-      "units": "",
-      "type": "",
-      "prompt": true
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "units": ""
-    },
-    "uses": {
-      "value": 10,
-      "max": "10",
-      "per": "charges",
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "heal",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [],
-      "versatile": ""
-    },
-    "formula": "1d6 +4",
-    "save": {
-      "ability": "",
-      "dc": null,
-      "scaling": "spell"
-    },
-    "armor": {
-      "value": 10
-    },
-    "hp": {
-      "value": 0,
-      "max": 0,
-      "dt": null,
-      "conditions": ""
-    },
-    "properties": [],
-    "proficient": 0,
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "veryRare",
     "type": {
       "value": "simpleM",
       "baseItem": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
+    "properties": [],
+    "activities": {
+      "N4DI3O8JWgerp81G": {
+        "_id": "N4DI3O8JWgerp81G",
+        "type": "cast",
+        "name": "Cure Wounds",
+        "img": "icons/magic/life/heart-cross-green.webp",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.uUWb1wZgtMou0TVP"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 1,
+          "properties": ["vocal", "somatic"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.uUWb1wZgtMou0TVP"
+        }
+      },
+      "GdYEZLp0jGRZdaK7": {
+        "_id": "GdYEZLp0jGRZdaK7",
+        "type": "cast",
+        "name": "Lesser Restoration",
+        "img": "icons/magic/life/heart-cross-blue.webp",
+        "sort": 100000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.F0GsG0SJzsIOacwV"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 2,
+          "properties": ["vocal", "somatic"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.F0GsG0SJzsIOacwV"
+        }
+      },
+      "unTJxI9PdSLAY8Ca": {
+        "_id": "unTJxI9PdSLAY8Ca",
+        "type": "cast",
+        "name": "Mass Cure Wounds",
+        "img": "icons/magic/life/heart-cross-strong-green.webp",
+        "sort": 200000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "5",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.Pyzmm8R7rVsNAPsd"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 5,
+          "properties": ["vocal", "somatic"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.Pyzmm8R7rVsNAPsd"
+        }
+      }
     },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "magicalBonus": null
+    "uses": {
+      "spent": 0,
+      "max": "10",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d6 + 4"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "10",
-      "chargeType": "c1",
+      "sorting": "l",
       "destroy": true,
       "destroyCheck": "d2",
-      "destroyType": "dt1",
-      "destroyFlavorText": "reaches 0 charges: the staff vanishes in a flash of light, lost forever.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d6 + 4",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
-      "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "uUWb1wZgtMou0TVP",
-          "name": "Cure Wounds",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/life/heart-cross-green.webp",
-          "baseLevel": "1",
-          "level": "1",
-          "consumption": "1",
-          "upcast": "1",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            }
-          ]
-        },
-        "1": {
-          "id": "F0GsG0SJzsIOacwV",
-          "name": "Lesser Restoration",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/life/heart-cross-blue.webp",
-          "baseLevel": "2",
-          "level": "2",
-          "consumption": "2",
-          "upcast": "2",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            }
-          ]
-        },
-        "2": {
-          "id": "Pyzmm8R7rVsNAPsd",
-          "name": "Mass Cure Wounds",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/life/heart-cross-strong-green.webp",
-          "baseLevel": "5",
-          "level": "5",
-          "consumption": "5",
-          "upcast": "5",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            }
-          ]
-        }
-      }
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: the staff vanishes in a flash of light, lost forever."
     }
   },
   "img": "icons/weapons/staves/staff-simple-green.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "3aC7M01xVlXwU5ur",
   "_key": "!items!3aC7M01xVlXwU5ur"
 }

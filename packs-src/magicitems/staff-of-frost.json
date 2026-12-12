@@ -18,239 +18,433 @@
       "value": 26000,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "veryRare",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "",
-      "width": null,
-      "units": "",
-      "type": "",
-      "prompt": true
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "units": ""
-    },
-    "uses": {
-      "value": 10,
-      "max": "10",
-      "per": "charges",
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "save",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [],
-      "versatile": ""
-    },
-    "formula": "1d6 +4",
-    "save": {
-      "ability": "",
-      "dc": null,
-      "scaling": "spell"
-    },
-    "armor": {
-      "value": 10
-    },
-    "hp": {
-      "value": 0,
-      "max": 0,
-      "dt": null,
-      "conditions": ""
-    },
-    "properties": [],
-    "proficient": 0,
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "veryRare",
     "type": {
       "value": "simpleM",
       "baseItem": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
+    "properties": [],
+    "activities": {
+      "qrMJGV2TEORDuiWc": {
+        "_id": "qrMJGV2TEORDuiWc",
+        "type": "cast",
+        "name": "Fog Cloud",
+        "img": "icons/magic/air/fog-gas-smoke-dense-gray.webp",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.IBJmWjzbQGu7M4UX"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 1,
+          "properties": ["vocal", "somatic", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.IBJmWjzbQGu7M4UX"
+        }
+      },
+      "RLAW1HEBT07Z2qIe": {
+        "_id": "RLAW1HEBT07Z2qIe",
+        "type": "cast",
+        "name": "Ice Storm",
+        "img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
+        "sort": 100000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "4",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.WN2LWEljYU6QqnRH"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 4,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.WN2LWEljYU6QqnRH"
+        }
+      },
+      "OtqLWOhXg2PdLqNf": {
+        "_id": "OtqLWOhXg2PdLqNf",
+        "type": "cast",
+        "name": "Cone of Cold",
+        "img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
+        "sort": 200000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "5",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.RpKjTlYASrfqUPVA"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 5,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.RpKjTlYASrfqUPVA"
+        }
+      },
+      "Aw6Xy1aEruzmuyxr": {
+        "_id": "Aw6Xy1aEruzmuyxr",
+        "type": "cast",
+        "name": "Wall of Ice",
+        "img": "icons/magic/light/beam-rays-blue-large.webp",
+        "sort": 300000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "4",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.fzZnVKLmBMo2f5up"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 6,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.fzZnVKLmBMo2f5up"
+        }
+      }
     },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "magicalBonus": null
+    "uses": {
+      "spent": 0,
+      "max": "10",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d6 + 4"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "10",
-      "chargeType": "c1",
+      "sorting": "l",
       "destroy": true,
       "destroyCheck": "d2",
-      "destroyType": "dt1",
-      "destroyFlavorText": "reaches 0 charges: the staff turns to water and is destroyed.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d6 + 4",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
-      "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "IBJmWjzbQGu7M4UX",
-          "name": "Fog Cloud",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/air/fog-gas-smoke-dense-gray.webp",
-          "baseLevel": "1",
-          "level": "1",
-          "consumption": "1",
-          "upcast": "1",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        },
-        "1": {
-          "id": "WN2LWEljYU6QqnRH",
-          "name": "Ice Storm",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
-          "baseLevel": "4",
-          "level": "4",
-          "consumption": "4",
-          "upcast": "4",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            }
-          ]
-        },
-        "2": {
-          "id": "RpKjTlYASrfqUPVA",
-          "name": "Cone of Cold",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
-          "baseLevel": "5",
-          "level": "5",
-          "consumption": "5",
-          "upcast": "5",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            }
-          ]
-        },
-        "3": {
-          "id": "fzZnVKLmBMo2f5up",
-          "name": "Wall of Ice",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/light/beam-rays-blue-large.webp",
-          "baseLevel": "6",
-          "level": "6",
-          "consumption": "4",
-          "upcast": "6",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        }
-      }
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: the staff turns to water and is destroyed."
     }
   },
   "img": "icons/weapons/staves/staff-ornate-engraved-blue.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "E7E7QrTtykvBpIUK",
   "_key": "!items!E7E7QrTtykvBpIUK"
 }

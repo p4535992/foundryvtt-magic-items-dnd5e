@@ -18,218 +18,434 @@
       "value": 14000,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "veryRare",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "",
-      "width": null,
-      "units": "",
-      "type": "",
-      "prompt": true
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "units": ""
-    },
-    "uses": {
-      "value": 6,
-      "max": "6",
-      "per": "charges",
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "save",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [],
-      "versatile": ""
-    },
-    "formula": "",
-    "save": {
-      "ability": "dex",
-      "dc": 15,
-      "scaling": "flat"
-    },
-    "armor": {
-      "value": 0,
-      "dex": 0,
-      "magicalBonus": null
-    },
-    "hp": {
-      "value": 0,
-      "max": 0,
-      "dt": null,
-      "conditions": ""
-    },
-    "speed": {
-      "value": null,
-      "conditions": ""
-    },
-    "strength": null,
-    "proficient": 0,
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "veryRare",
     "type": {
       "value": "trinket",
       "baseItem": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
+    "properties": [],
+    "activities": {
+      "Pe1nwURZrU0YZV0v": {
+        "_id": "Pe1nwURZrU0YZV0v",
+        "type": "cast",
+        "name": "Dancing Lights",
+        "img": "icons/magic/fire/projectile-meteor-salvo-strong-blue.webp",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "0",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.CAxSzHWizrafT033"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 0,
+          "properties": ["vocal", "somatic", "material", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.CAxSzHWizrafT033"
+        }
+      },
+      "opEl3M9LZQvM2OKY": {
+        "_id": "opEl3M9LZQvM2OKY",
+        "type": "cast",
+        "name": "Light",
+        "img": "icons/magic/light/explosion-star-small-blue-yellow.webp",
+        "sort": 100000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "0",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.Bnn9Nzajixvow9xi"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 0,
+          "properties": ["vocal", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.Bnn9Nzajixvow9xi"
+        }
+      },
+      "iMVlJM4EBIuri2Jl": {
+        "_id": "iMVlJM4EBIuri2Jl",
+        "type": "cast",
+        "name": "Faerie Fire",
+        "img": "icons/magic/fire/projectile-meteor-salvo-strong-teal.webp",
+        "sort": 200000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": true,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.nqBDWkVOfcGZt4YU"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "",
+            "override": false
+          },
+          "level": 1,
+          "properties": ["vocal", "concentration"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.nqBDWkVOfcGZt4YU"
+        }
+      },
+      "MFQK3tZRcVhQf2ud": {
+        "_id": "MFQK3tZRcVhQf2ud",
+        "type": "save",
+        "name": "Ball Lightning",
+        "img": "icons/magic/light/explosion-star-large-blue-yellow.webp",
+        "sort": 300000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": 120,
+          "long": null,
+          "units": "ft",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "sphere",
+            "size": "30",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.magicitems.magicitem-feats.Item.CGBGCevjRO22mf7V"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "save": {
+          "ability": ["dex"],
+          "bonus": "",
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          },
+          "visible": true
+        }
+      }
     },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "properties": []
+    "uses": {
+      "spent": 0,
+      "max": "6",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d6"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "6",
-      "chargeType": "c1",
-      "destroy": false,
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d6",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
       "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "CAxSzHWizrafT033",
-          "name": "Dancing Lights",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/fire/projectile-meteor-salvo-strong-blue.webp",
-          "baseLevel": "0",
-          "level": "0",
-          "consumption": "0",
-          "upcast": "0",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        },
-        "1": {
-          "id": "Bnn9Nzajixvow9xi",
-          "name": "Light",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/light/explosion-star-small-blue-yellow.webp",
-          "baseLevel": "0",
-          "level": "0",
-          "consumption": "0",
-          "upcast": "0",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            }
-          ]
-        },
-        "2": {
-          "id": "nqBDWkVOfcGZt4YU",
-          "name": "Faerie Fire",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/fire/projectile-meteor-salvo-strong-teal.webp",
-          "baseLevel": "1",
-          "level": "1",
-          "consumption": "1",
-          "upcast": "1",
-          "upcastCost": "1",
-          "flatDc": false,
-          "componentsVSM": "V",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "C",
-              "label": "Concentration",
-              "icon": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-              "tag": true
-            }
-          ]
-        }
-      },
-      "feats": {
-        "0": {
-          "id": "CGBGCevjRO22mf7V",
-          "name": "Ball Lightning",
-          "pack": "magicitems.magicitem-feats",
-          "img": "icons/magic/light/explosion-star-large-blue-yellow.webp",
-          "consumption": "2",
-          "effect": "e1"
-        }
-      }
+      "destroy": false,
+      "destroyCheck": "d1",
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed."
     }
   },
   "img": "icons/equipment/finger/ring-cabochon-gold-orange.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "FpqTziQMfiBhNUtv",
   "_key": "!items!FpqTziQMfiBhNUtv"
 }

@@ -18,123 +18,60 @@
       "value": 24000,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "rare",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "",
-      "width": null,
-      "units": "",
-      "type": "",
-      "prompt": true
-    },
-    "range": {
-      "value": 120,
-      "long": null,
-      "units": "ft"
-    },
-    "uses": {
-      "value": 7,
-      "max": "7",
-      "per": "charges",
-      "autoDestroy": false,
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "util",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [],
-      "versatile": "1d4 +1"
-    },
-    "formula": "1d6 +1",
-    "save": {
-      "ability": "dex",
-      "dc": 15,
-      "scaling": "flat"
-    },
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "rare",
     "type": {
       "value": "wand",
       "subtype": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
-    },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "magicalBonus": null,
-    "properties": []
+    "properties": [],
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "7",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d6 + 1"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "7",
-      "chargeType": "c1",
+      "sorting": "l",
       "destroy": true,
       "destroyCheck": "d2",
-      "destroyType": "dt1",
+      "destroyDC": 0,
       "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d6 + 1",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
-      "sorting": "l",
       "tables": {
-        "0": {
-          "id": "5AolWCkenYgnjg4O",
+        "Compendium.magicitems.magicitem-tables.RollTable.5AolWCkenYgnjg4O": {
           "name": "Wand of Wonder Effects",
-          "pack": "magicitems.magicitem-tables",
           "img": "icons/weapons/staves/staff-skull-brown.webp",
           "usage": "u1",
-          "consumption": "1"
-        },
-        "1": "null"
+          "cost": "1"
+        }
       }
     }
   },
   "img": "icons/weapons/staves/staff-skull-brown.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "t3XYQ1Plpwg7Sdzp",
   "_key": "!items!t3XYQ1Plpwg7Sdzp"
 }

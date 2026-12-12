@@ -18,142 +18,148 @@
       "value": 32000,
       "denomination": "gp"
     },
-    "attuned": false,
     "attunement": "required",
+    "attuned": false,
     "equipped": false,
-    "rarity": "rare",
     "identified": true,
-    "activation": {
-      "type": "action",
-      "cost": 1,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
-    "target": {
-      "value": "20",
-      "width": null,
-      "units": "ft",
-      "type": "sphere",
-      "prompt": true
-    },
-    "range": {
-      "value": 150,
-      "long": null,
-      "units": "ft"
-    },
-    "uses": {
-      "value": 7,
-      "max": "7",
-      "per": "charges",
-      "autoDestroy": false,
-      "recovery": "",
-      "prompt": true
-    },
-    "consume": {
-      "type": "",
-      "target": "",
-      "amount": null,
-      "scale": false
-    },
-    "ability": "",
-    "actionType": "save",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [["8d6", "fire"]],
-      "versatile": "1d6"
-    },
-    "formula": "1d6 +1",
-    "save": {
-      "ability": "dex",
-      "dc": 15,
-      "scaling": "flat"
-    },
-    "unidentified": {
-      "description": ""
-    },
+    "rarity": "rare",
     "type": {
       "value": "wand",
       "subtype": ""
     },
-    "attack": {
-      "bonus": "",
-      "flat": false
+    "properties": [],
+    "activities": {
+      "YZm0al0ZiASb70iq": {
+        "_id": "YZm0al0ZiASb70iq",
+        "type": "cast",
+        "name": "Fireball",
+        "img": "icons/magic/fire/projectile-fireball-smoke-large-orange.webp",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "spellSlot": false,
+          "scaling": {
+            "allowed": true,
+            "max": "9"
+          },
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "flags": {
+          "magicitems": {
+            "entry": true,
+            "sourceUuid": "Compendium.dnd5e.spells.Item.ztgcdrWPshKRpFd0"
+          }
+        },
+        "visibility": {
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": "",
+            "save": "15",
+            "override": true
+          },
+          "level": 3,
+          "properties": ["vocal", "somatic", "material"],
+          "spellbook": true,
+          "uuid": "Compendium.dnd5e.spells.Item.ztgcdrWPshKRpFd0"
+        }
+      }
     },
-    "container": null,
-    "cover": null,
-    "crewed": false,
-    "enchantment": null,
-    "summons": null,
-    "magicalBonus": null,
-    "properties": []
+    "uses": {
+      "spent": 0,
+      "max": "7",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d6 + 1"
+        }
+      ]
+    }
   },
   "flags": {
     "magicitems": {
       "enabled": true,
       "equipped": true,
       "attuned": true,
-      "charges": "7",
-      "chargeType": "c1",
+      "sorting": "l",
       "destroy": true,
       "destroyCheck": "d2",
-      "destroyType": "dt1",
-      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed.",
-      "destroyDC": "0",
-      "rechargeable": true,
-      "recharge": "1d6 + 1",
-      "rechargeType": "t2",
-      "rechargeUnit": "r2",
-      "sorting": "l",
-      "spells": {
-        "0": {
-          "id": "ztgcdrWPshKRpFd0",
-          "name": "Fireball",
-          "pack": "dnd5e.spells",
-          "img": "icons/magic/fire/projectile-fireball-smoke-large-orange.webp",
-          "baseLevel": "3",
-          "level": "3",
-          "consumption": "1",
-          "upcast": "9",
-          "upcastCost": "1",
-          "flatDc": true,
-          "dc": "15",
-          "componentsVSM": "V, S, M",
-          "componentsALL": [
-            {
-              "abbr": "V",
-              "label": "Verbal"
-            },
-            {
-              "abbr": "S",
-              "label": "Somatic"
-            },
-            {
-              "abbr": "M",
-              "label": "Material"
-            }
-          ]
-        }
-      }
+      "destroyDC": 0,
+      "destroyFlavorText": "reaches 0 charges: it crumbles into ashes and is destroyed."
     }
   },
   "img": "icons/weapons/staves/staff-engraved-red.webp",
   "effects": [],
+  "folder": null,
   "_stats": {
-    "coreVersion": "12.331",
-    "systemId": null,
-    "systemVersion": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
   },
-  "folder": null,
   "_id": "ZZh6q6YeIjCo7hUC",
   "_key": "!items!ZZh6q6YeIjCo7hUC"
 }

@@ -166,7 +166,7 @@ export class AbstractOwnedMagicItemEntry {
   }
 
   async askSummonningMessage(summonOptions) {
-    let html = await renderTemplate(
+    let html = await foundry.applications.handlebars.renderTemplate(
       `modules/${CONSTANTS.MODULE_ID}/templates/magic-item-summon-dialog.hbs`,
       summonOptions,
     );

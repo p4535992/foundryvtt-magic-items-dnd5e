@@ -7,7 +7,7 @@ import CONSTANTS, { MODULE_ID, MODULE_PATH } from "../constants.js";
 import { MagicItem } from "../magic-item/magic-item.js";
 import { MagicItemActor } from "../magic-item-actor.js";
 import { MagicItemSheet } from "../magic-item-sheet.js";
-import { MagicItemTab } from "../magic-item-tab.js";
+import { MagicItemTab } from "../features/magic-items/tab.js";
 import { migration } from "../migration.js";
 
 /** Tidy 5e Sheets API captured when the module announces readiness. */
@@ -31,21 +31,17 @@ function registerTidyHooks() {
         return new MagicItem(flagsData);
       },
       onRender(params) {
-        const html = $(params.element);
+        const flagsData = foundry.utils.getProperty(params.data.item, `flags.${MODULE_ID}`);
+        const magicItem = new MagicItem(flagsData);
 
         if (params.data.editable) {
-          const flagsData = foundry.utils.getProperty(params.data.item, `flags.${MODULE_ID}`);
-          const magicItem = new MagicItem(flagsData);
-          MagicItemTab.activateTabContentsListeners({
-            html: html,
+          MagicItemTab.activateListeners({
             item: params.data.item,
-            magicItem: magicItem,
-          });
-          params.element.querySelector(`.magicitems-content`).addEventListener("drop", (event) => {
-            MagicItemTab.onDrop({ event, item: params.data.item, magicItem: magicItem });
+            section: params.element,
+            magicItem,
           });
         } else {
-          MagicItemTab.disableMagicItemTabInputs(html);
+          MagicItemTab.disableInputs(params.element);
         }
       },
     });
@@ -123,10 +119,9 @@ function registerTidyHooks() {
  * @returns {void}
  */
 function registerSheetHooks() {
-  Hooks.on(`renderItemSheet5e`, (app, html, data) => {
+  Hooks.on(`renderItemSheet5e`, (app, element) => {
     if (tidyApi?.isTidy5eItemSheet(app)) return;
-    if (!MagicItemTab.isAllowedToShow()) return;
-    MagicItemTab.bind(app, html, data);
+    MagicItemTab.bind(app, element);
   });
 
   Hooks.on(`renderActorSheet5eCharacter`, (app, html, data) => {

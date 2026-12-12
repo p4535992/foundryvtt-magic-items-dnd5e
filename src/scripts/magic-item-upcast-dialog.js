@@ -21,7 +21,10 @@ export class MagicItemUpcastDialog extends Dialog {
   }
 
   static async create(magicItem, item) {
-    const html = await renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/magic-item-upcast-dialog.html`, item);
+    const html = await foundry.applications.handlebars.renderTemplate(
+      `modules/${CONSTANTS.MODULE_ID}/templates/magic-item-upcast-dialog.html`,
+      item,
+    );
 
     // Create the Dialog and return as a Promise
     return new Promise((resolve, reject) => {

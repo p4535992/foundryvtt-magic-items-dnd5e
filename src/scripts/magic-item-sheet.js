@@ -116,7 +116,10 @@ export class MagicItemSheet {
    * @returns {Promise<void>}
    */
   async renderTemplate(filename, cls, tab, listName) {
-    let template = await renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/${filename}`, this.actor);
+    let template = await foundry.applications.handlebars.renderTemplate(
+      `modules/${CONSTANTS.MODULE_ID}/templates/${filename}`,
+      this.actor,
+    );
     let el = this.html.find(`.${cls}`);
     if (el.length) {
       el.replaceWith(template);

@@ -5,6 +5,7 @@
 
 import { moduleApi } from "../api.js";
 import { registerBabele } from "../babele.js";
+import { MagicItemTab } from "../features/magic-items/tab.js";
 import { HandlebarsHelpers, registerLegacyHelpers } from "../handlebars-helpers.js";
 import { registerModuleApi } from "../module-registry.js";
 import { registerSettings } from "../settings.js";
@@ -17,6 +18,7 @@ import { registerSocketHandlers } from "../socket/handlers.js";
 export function onInit() {
   registerModuleApi(moduleApi);
   registerSettings();
+  MagicItemTab.register();
   HandlebarsHelpers.register();
   registerLegacyHelpers();
   registerSocketHandlers();

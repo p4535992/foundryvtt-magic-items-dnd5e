@@ -15,6 +15,7 @@
     "SettingDisplayMainSheetItemHint": "Where to display Magic Item Spells/Feats on their respective sheets (only for Default Sheet)",
     "SettingDisplayMainSheetItemBottom": "Bottom",
     "SettingDisplayMainSheetItemTop": "Top",
+    "TabLabel": "Magic Item",
     "SheetActivation": "Activation Options",
     "SheetActivationEquipped": "Equipped",
     "SheetActivationAttuned": "Attuned",

@@ -1,4 +1,6 @@
-<div class="magicitems-content">
+<section class="tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  {{#with magicItem}}
+  <div class="magicitems-content">
   <div class="form-group">
     <label>{{localize "magicitems.SheetEnabled"}}</label>
     <input type="checkbox" name="flags.magicitems.enabled" {{checked enabled}} />
@@ -270,3 +272,5 @@
 
   </div>
 </div>
+  {{/with}}
+</section>

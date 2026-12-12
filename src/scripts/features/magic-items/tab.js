@@ -1,76 +1,88 @@
 /**
- * Render the Magic Item tab inside the ApplicationV2 item sheet shipped by dnd5e 6.
+ * Integrate the Magic Item tab into the ApplicationV2 item sheets shipped by dnd5e 6.
  * @module
  */
 
-import { MODULE_ID, MODULE_PATH } from "../../constants.js";
+import { MODULE_ID, MODULE_PATH, translationKey } from "../../constants.js";
 import { MagicItem } from "../../magic-item/magic-item.js";
-
-const { renderTemplate } = foundry.applications.handlebars;
 
 /** Item types that can carry magic item configuration. */
 const ACCEPTED_ITEM_TYPES = Object.freeze(["weapon", "equipment", "consumable", "tool", "backpack", "feat"]);
 
+/** Identifier shared by the sheet part and its tab. */
+const PART_ID = MODULE_ID;
+
+/** Template rendered by the sheet part. */
+const TEMPLATE = `${MODULE_PATH}/templates/magic-item-tab.hbs`;
+
 /**
- * Inject and manage the Magic Item tab of an item sheet.
+ * Register and manage the Magic Item tab of the dnd5e item sheets.
  */
 export class MagicItemTab {
   /**
-   * Add the tab to a rendered item sheet.
+   * Identifier of the injected sheet part.
+   * @returns {string}
+   */
+  static get PART_ID() {
+    return PART_ID;
+  }
+
+  /**
+   * Register the sheet part, its tab entry and the part context hook.
+   * @returns {void}
+   */
+  static register() {
+    const sheets = [
+      globalThis.dnd5e?.applications?.item?.ItemSheet5e,
+      globalThis.dnd5e?.applications?.item?.ContainerSheet,
+    ].filter((SheetClass) => typeof SheetClass === "function" && SheetClass.PARTS && Array.isArray(SheetClass.TABS));
+
+    for (const SheetClass of sheets) {
+      SheetClass.PARTS[PART_ID] = { template: TEMPLATE, scrollable: [""] };
+      if (SheetClass.TABS.some((tab) => tab.tab === PART_ID)) continue;
+      SheetClass.TABS.push({
+        tab: PART_ID,
+        label: translationKey("TabLabel"),
+        condition: (document) => MagicItemTab.isAcceptedItemType(document) && MagicItemTab.isAllowedToShow(),
+      });
+    }
+
+    Hooks.on("dnd5e.prepareSheetContext", MagicItemTab.prepareContext);
+  }
+
+  /**
+   * Add the magic item configuration to the context of the injected part.
+   * @param {object} sheet The primary sheet being rendered.
+   * @param {string} partId The identifier of the part being prepared.
+   * @param {object} context The part context, mutated in place.
+   * @returns {void}
+   */
+  static prepareContext(sheet, partId, context) {
+    if (partId !== PART_ID) return;
+    const flagsData = foundry.utils.getProperty(sheet.document, `flags.${MODULE_ID}`);
+    context.magicItem = new MagicItem(flagsData);
+  }
+
+  /**
+   * Wire the tab controls of a rendered item sheet.
    * @param {object} app The ApplicationV2 item sheet instance.
    * @param {HTMLElement|jQuery} element The rendered sheet element.
    * @returns {void}
    */
-  static bind(app, element) {
+  static onRender(app, element) {
+    const root = element instanceof HTMLElement ? element : element?.[0];
+    const section = root?.querySelector(`section[data-application-part="${PART_ID}"]`);
+    if (!section) return;
+
     const item = app.document ?? app.item;
     if (!MagicItemTab.isAcceptedItemType(item)) return;
-    if (!MagicItemTab.isAllowedToShow()) return;
-
-    const root = element instanceof HTMLElement ? element : element?.[0];
-    const nav = root?.querySelector("nav.sheet-tabs.tabs");
-    const form = root?.matches("form") ? root : root?.querySelector("form");
-    if (!nav || !form) return;
-    const content = root.querySelector(".window-content") ?? form;
-    if (nav.querySelector(`a[data-tab="${MODULE_ID}"]`)) return;
-    if (content.querySelector(`section.tab[data-tab="${MODULE_ID}"]`)) return;
-
-    const anchor = document.createElement("a");
-    anchor.dataset.action = "tab";
-    anchor.dataset.group = "primary";
-    anchor.dataset.tab = MODULE_ID;
-    anchor.classList.add("item");
-    anchor.textContent = "Magic Item";
-
-    const section = document.createElement("section");
-    section.className = "tab magicitems";
-    section.dataset.group = "primary";
-    section.dataset.tab = MODULE_ID;
-
-    nav.append(anchor);
-    content.append(section);
-
-    const magicItem = new MagicItem(foundry.utils.getProperty(item, `flags.${MODULE_ID}`));
-    void MagicItemTab.render({ app, item, section, magicItem });
-  }
-
-  /**
-   * Render the tab contents and wire their listeners.
-   * @param {object} params The render parameters.
-   * @param {object} params.app The ApplicationV2 item sheet instance.
-   * @param {object} params.item The item document being edited.
-   * @param {HTMLElement} params.section The tab section element.
-   * @param {MagicItem} params.magicItem The magic item configuration.
-   * @returns {Promise<void>}
-   */
-  static async render({ app, item, section, magicItem }) {
-    const content = await renderTemplate(`${MODULE_PATH}/templates/magic-item-tab.hbs`, magicItem);
-    section.innerHTML = content;
 
     if (app.isEditable === false) {
       MagicItemTab.disableInputs(section);
       return;
     }
 
+    const magicItem = new MagicItem(foundry.utils.getProperty(item, `flags.${MODULE_ID}`));
     MagicItemTab.activateListeners({ item, section, magicItem });
   }
 

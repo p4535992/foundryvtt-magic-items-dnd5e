@@ -33,15 +33,17 @@ function registerTidyHooks() {
       onRender(params) {
         const flagsData = foundry.utils.getProperty(params.data.item, `flags.${MODULE_ID}`);
         const magicItem = new MagicItem(flagsData);
+        const section = params.element.querySelector(".magicitems-content");
+        if (!section) return;
 
         if (params.data.editable) {
           MagicItemTab.activateListeners({
             item: params.data.item,
-            section: params.element,
+            section,
             magicItem,
           });
         } else {
-          MagicItemTab.disableInputs(params.element);
+          MagicItemTab.disableInputs(section);
         }
       },
     });
@@ -121,7 +123,7 @@ function registerTidyHooks() {
 function registerSheetHooks() {
   Hooks.on(`renderItemSheet5e`, (app, element) => {
     if (tidyApi?.isTidy5eItemSheet(app)) return;
-    MagicItemTab.bind(app, element);
+    MagicItemTab.onRender(app, element);
   });
 
   Hooks.on(`renderActorSheet5eCharacter`, (app, html, data) => {

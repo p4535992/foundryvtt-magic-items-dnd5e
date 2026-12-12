@@ -1,122 +1,160 @@
-import CONSTANTS from "../constants/constants.js";
+/**
+ * Keep the legacy static logger API on top of the shared module logger.
+ * @module
+ */
 
-// ================================
-// Logger utility
-// ================================
+import { MODULE_ID } from "../constants.js";
+import { logger } from "../logger.js";
+import { getDebugEnabled } from "../settings.js";
+
+/**
+ * Compatibility facade for the historical `Logger` helper used by the domain modules.
+ */
 export default class Logger {
+  /**
+   * Whether debug output is enabled for this client or by the _dev-mode module.
+   * @returns {boolean}
+   */
   static get DEBUG() {
-    return (
-      game.settings.get(CONSTANTS.MODULE_ID, "debug") ||
-      game.modules.get("_dev-mode")?.api?.getPackageDebugValue(CONSTANTS.MODULE_ID, "boolean")
-    );
-  }
-  // export let debugEnabled = 0;
-  // 0 = none, warnings = 1, debug = 2, all = 3
-
-  static debug(msg, ...args) {
     try {
-      if (
-        game.settings.get(CONSTANTS.MODULE_ID, "debug") ||
-        game.modules.get("_dev-mode")?.api?.getPackageDebugValue(CONSTANTS.MODULE_ID, "boolean")
-      ) {
-        console.log(`DEBUG | ${CONSTANTS.MODULE_ID} | ${msg}`, ...args);
-      }
-    } catch (e) {
-      console.error(e.message);
+      return (
+        getDebugEnabled() || Boolean(game.modules.get("_dev-mode")?.api?.getPackageDebugValue(MODULE_ID, "boolean"))
+      );
+    } catch {
+      return false;
     }
+  }
+
+  /**
+   * Write a debug message through the shared logger.
+   * @param {string} msg
+   * @param {unknown[]} args
+   * @returns {string}
+   */
+  static debug(msg, ...args) {
+    logger.debug(msg, ...args);
     return msg;
   }
 
+  /**
+   * Log an object without a message.
+   * @param {unknown[]} args
+   * @returns {string}
+   */
   static logObject(...args) {
     return this.log("", args);
   }
 
+  /**
+   * Write an informational message.
+   * @param {string} message
+   * @param {unknown[]} args
+   * @returns {string}
+   */
   static log(message, ...args) {
-    try {
-      message = `${CONSTANTS.MODULE_ID} | ${message}`;
-      console.log(message.replace("<br>", "\n"), ...args);
-    } catch (e) {
-      console.error(e.message);
-    }
+    logger.info(message, ...args);
     return message;
   }
 
+  /**
+   * Show a notification and write an informational message.
+   * @param {string} message
+   * @param {unknown[]} args
+   * @returns {string}
+   */
   static notify(message, ...args) {
-    try {
-      message = `${CONSTANTS.MODULE_ID} | ${message}`;
-      ui.notifications?.notify(message);
-      console.log(message.replace("<br>", "\n"), ...args);
-    } catch (e) {
-      console.error(e.message);
-    }
+    ui.notifications?.notify(`${MODULE_ID} | ${message}`);
+    logger.info(message, ...args);
     return message;
   }
 
+  /**
+   * Write an informational message and optionally notify the user.
+   * @param {string} info
+   * @param {boolean} [notify]
+   * @param {unknown[]} args
+   * @returns {string}
+   */
   static info(info, notify = false, ...args) {
-    try {
-      info = `${CONSTANTS.MODULE_ID} | ${info}`;
-      if (notify) {
-        ui.notifications?.info(info);
-      }
-      console.log(info.replace("<br>", "\n"), ...args);
-    } catch (e) {
-      console.error(e.message);
-    }
+    if (notify) ui.notifications?.info(`${MODULE_ID} | ${info}`);
+    logger.info(info, ...args);
     return info;
   }
 
+  /**
+   * Write a warning and optionally notify the user.
+   * @param {string} warning
+   * @param {boolean} [notify]
+   * @param {unknown[]} args
+   * @returns {string}
+   */
   static warn(warning, notify = false, ...args) {
-    try {
-      warning = `${CONSTANTS.MODULE_ID} | ${warning}`;
-      if (notify) {
-        ui.notifications?.warn(warning);
-      }
-      console.warn(warning.replace("<br>", "\n"), ...args);
-    } catch (e) {
-      console.error(e.message);
-    }
+    if (notify) ui.notifications?.warn(`${MODULE_ID} | ${warning}`);
+    logger.warn(warning, ...args);
     return warning;
   }
 
+  /**
+   * Report an error object without a message.
+   * @param {unknown[]} args
+   * @returns {Error}
+   */
   static errorObject(...args) {
     return this.error("", false, args);
   }
 
+  /**
+   * Write an error and optionally notify the user.
+   * @param {string} error
+   * @param {boolean} [notify]
+   * @param {unknown[]} args
+   * @returns {Error}
+   */
   static error(error, notify = true, ...args) {
-    try {
-      error = `${CONSTANTS.MODULE_ID} | ${error}`;
-      if (notify) {
-        ui.notifications?.error(error);
-      }
-      console.error(error.replace("<br>", "\n"), ...args);
-    } catch (e) {
-      console.error(e.message);
-    }
-    return new Error(error.replace("<br>", "\n"));
+    const message = String(error).replace("<br>", "\n");
+    if (notify) ui.notifications?.error(`${MODULE_ID} | ${message}`);
+    logger.error(message, ...args);
+    return new Error(message);
   }
 
+  /**
+   * Write a timestamped warning.
+   * @param {string} message
+   * @returns {void}
+   */
   static timelog(message) {
     this.warn(Date.now(), message);
   }
 
+  /**
+   * Localize a key for the current language.
+   * @param {string} key
+   * @returns {string}
+   */
   static i18n = (key) => {
     return game.i18n.localize(key)?.trim();
   };
 
+  /**
+   * Format a localized key with the supplied data.
+   * @param {string} key
+   * @param {Record<string, unknown>} [data]
+   * @returns {string}
+   */
   static i18nFormat = (key, data = {}) => {
     return game.i18n.format(key, data)?.trim();
   };
 
-  // setDebugLevel = (debugText): void => {
-  //   debugEnabled = { none: 0, warn: 1, debug: 2, all: 3 }[debugText] || 0;
-  //   // 0 = none, warnings = 1, debug = 2, all = 3
-  //   if (debugEnabled >= 3) CONFIG.debug.hooks = true;
-  // };
-
+  /**
+   * Render a warning block for a dialog.
+   * @param {string} message
+   * @param {string} [icon]
+   * @returns {string}
+   */
   static dialogWarning(message, icon = "fas fa-exclamation-triangle") {
-    return `<p class="${CONSTANTS.MODULE_ID}-dialog">
+    return `<p class="${MODULE_ID}-dialog">
         <i style="font-size:3rem;" class="${icon}"></i><br><br>
-        <strong style="font-size:1.2rem;">${CONSTANTS.MODULE_ID}</strong>
+        <strong style="font-size:1.2rem;">${MODULE_ID}</strong>
         <br><br>${message}
     </p>`;
   }

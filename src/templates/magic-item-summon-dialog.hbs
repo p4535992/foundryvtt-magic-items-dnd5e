@@ -2,7 +2,7 @@
     {{#if (ne createSummons null)}}
     <div class="form-group">
         <label class="checkbox">
-            <input type="checkbox" name="createSummons" {{ checked createSummons }}>
+            <input type="checkbox" name="createSummons" {{ checked createSummons }} />
             {{ localize "DND5E.Summoning.Action.Place" }}
         </label>
         {{#if profiles}}
@@ -12,7 +12,7 @@
             </select>
         </div>
         {{else}}
-        <input type="hidden" name="summonsProfile" value="{{ profile }}">
+        <input type="hidden" name="summonsProfile" value="{{ profile }}" />
         {{/if}}
     </div>
 

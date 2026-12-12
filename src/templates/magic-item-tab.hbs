@@ -1,24 +1,24 @@
 <div class="magicitems-content">
   <div class="form-group">
-    <label>{{localize "MAGICITEMS.SheetEnabled"}}</label>
+    <label>{{localize "magicitems.SheetEnabled"}}</label>
     <input type="checkbox" name="flags.magicitems.enabled" {{checked enabled}} />
     <input type="hidden" name="flags.magicitems.default" value="{{default}}" />
   </div>
   <div class="magic-item-enabled {{ifThen enabled '' 'hidden'}}">
     <div class="form-group">
-      <label>{{localize "MAGICITEMS.SheetActivation"}}</label>
-      {{localize "MAGICITEMS.SheetActivationEquipped"}}
+      <label>{{localize "magicitems.SheetActivation"}}</label>
+      {{localize "magicitems.SheetActivationEquipped"}}
       <input type="checkbox" name="flags.magicitems.equipped" {{checked equipped}} style="margin-right: 5px;" />
-      {{localize "MAGICITEMS.SheetActivationAttuned"}}
+      {{localize "magicitems.SheetActivationAttuned"}}
       <input type="checkbox" name="flags.magicitems.attuned" {{checked attuned}} />
       
     </div>
     <div class="form-group">
-      <label>{{localize "MAGICITEMS.SheetInternalCharges"}}</label>
+      <label>{{localize "magicitems.SheetInternalCharges"}}</label>
       <input type="checkbox" name="flags.magicitems.internal" {{checked internal}} />
     </div>
     <div class="form-group {{ifThen internal 'hidden' ''}}">
-      <label>{{localize "MAGICITEMS.SheetCharges"}}</label>
+      <label>{{localize "magicitems.SheetCharges"}}</label>
       <div class="form-fields" style="flex: 1">
         <input class="magic-item-charges" type="text" name="flags.magicitems.charges" value="{{charges}}" {{disabled (eq internal true)}}/>
         <select name="flags.magicitems.chargeType" class="magic-item-charges-type" {{disabled (eq internal true)}}>
@@ -31,7 +31,7 @@
       </div>
     </div>
     <div class="form-group">
-      <label>{{ formatString (localize "MAGICITEMS.SheetDestroy") (object target=destroyTarget) }}</label>
+      <label>{{ formatString (localize "magicitems.SheetDestroy") (object target=destroyTarget) }}</label>
       <div class="form-fields">
         <input type="checkbox" name="flags.magicitems.destroy" {{checked destroy}} style="margin: 3px 10px;" />
         <select name="flags.magicitems.destroyCheck" class="magic-item-destroy-check" {{disabled (eq destroy false)}}>
@@ -58,24 +58,18 @@
     </div>
 
     <div class="form-group stacked magic-item-destroy-flavor-text {{ifThen destroy '' 'hidden'}}">
-      <label>{{localize "MAGICITEMS.SheetDestroyFlavorText"}}</label>
+      <label>{{localize "magicitems.SheetDestroyFlavorText"}}</label>
       <input type="text" name="flags.magicitems.destroyFlavorText" value="{{destroyFlavorText}}" />
     </div>
 
     <div class="form-group {{ifThen internal 'hidden' ''}}">
-      <label>{{localize "MAGICITEMS.SheetRechargeable"}}</label>
+      <label>{{localize "magicitems.SheetRechargeable"}}</label>
       <input type="checkbox" name="flags.magicitems.rechargeable" {{checked rechargeable}} />
     </div>
     <div class="form-group magic-item-recharge {{ifThen rechargeable '' 'hidden'}}">
-      <label>{{localize "MAGICITEMS.SheetRecharge"}}</label>
+      <label>{{localize "magicitems.SheetRecharge"}}</label>
       <div class="form-fields">
-        <input
-          type="text"
-          name="flags.magicitems.recharge"
-          value="{{recharge}}"
-          class="magic-item-recharge"
-          {{disabled (eq rechargeType "t3")}}
-        />
+        <input type="text" name="flags.magicitems.recharge" value="{{recharge}}" class="magic-item-recharge" {{disabled (eq rechargeType "t3")}} />
         <select name="flags.magicitems.rechargeType">
           {{#select rechargeType}}
             {{#each rechargeTypes as |name key|}}
@@ -93,7 +87,7 @@
       </div>
     </div>
     <div class="form-group magic-item-sort">
-      <label>{{localize "MAGICITEMS.SheetSortingMode"}}</label>
+      <label>{{localize "magicitems.SheetSortingMode"}}</label>
       <div class="form-fields" style="justify-content: flex-end">
         {{radioBoxes "flags.magicitems.sorting" sortingModes checked=sorting localize=true}}
       </div>
@@ -102,13 +96,13 @@
     {{#if spells.length}}
       <ol class="magic-item-list items-list">
         <li class="items-header flexrow">
-          <h3 class="item-name flexrow">{{localize "MAGICITEMS.SheetSpell"}}</h3>
-          <div class="item-detail spell-level-head">{{localize "MAGICITEMS.SheetLevel"}}</div>
-          <div class="item-detail spell-consumption-head">{{localize "MAGICITEMS.SheetConsumption"}}</div>
-          <div class="item-detail spell-upcast-head">{{localize "MAGICITEMS.SheetUpcast"}}</div>
-          <div class="item-detail spell-cost-head">{{localize "MAGICITEMS.SheetCost"}}</div>
-          <div class="item-detail spell-dc-head">{{localize "MAGICITEMS.SheetSaveDC"}}</div>
-          <div class="item-detail spell-atk-bonus">{{localize "MAGICITEMS.SheetAttackBonus"}}</div>
+          <h3 class="item-name flexrow">{{localize "magicitems.SheetSpell"}}</h3>
+          <div class="item-detail spell-level-head">{{localize "magicitems.SheetLevel"}}</div>
+          <div class="item-detail spell-consumption-head">{{localize "magicitems.SheetConsumption"}}</div>
+          <div class="item-detail spell-upcast-head">{{localize "magicitems.SheetUpcast"}}</div>
+          <div class="item-detail spell-cost-head">{{localize "magicitems.SheetCost"}}</div>
+          <div class="item-detail spell-dc-head">{{localize "magicitems.SheetSaveDC"}}</div>
+          <div class="item-detail spell-atk-bonus">{{localize "magicitems.SheetAttackBonus"}}</div>
           <div class="item-controls spell-controls-head">&nbsp;</div>
         </li>
         <ol class="item-list">
@@ -116,7 +110,7 @@
             <li class="item flexrow" 
               data-item-id="{{item.id}}"
               data-item-uuid="{{item.uuid}}"
-              {{#if item.removed}} style="background: lightcoral;"{{/if}}>
+              {{ifThen item.removed 'style=background:lightcoral;' ''}}>
               <div class="item-name flexrow">
                 <div class="item-image" style="background-image: url({{item.img}})"><i class="fa fa-dice-d20"></i></div>
                 <h4><a data-spell-idx="{{i}}">{{item.displayName}}</a></h4>
@@ -205,9 +199,9 @@
     {{#if feats.length}}
       <ol class="items-list magic-item-list">
         <li class="items-header flexrow">
-          <h3 class="item-name flexrow">{{localize "MAGICITEMS.SheetFeat"}}</h3>
-          <div class="item-detail feat-effect-head">{{localize "MAGICITEMS.SheetEffect"}}</div>
-          <div class="item-detail feat-consumption-head">{{localize "MAGICITEMS.SheetConsumption"}}</div>
+          <h3 class="item-name flexrow">{{localize "magicitems.SheetFeat"}}</h3>
+          <div class="item-detail feat-effect-head">{{localize "magicitems.SheetEffect"}}</div>
+          <div class="item-detail feat-consumption-head">{{localize "magicitems.SheetConsumption"}}</div>
           <div class="item-controls spell-controls-head">&nbsp;</div>
         </li>
         <ol class="item-list">
@@ -215,7 +209,7 @@
             <li class="item flexrow" 
               data-item-id="{{item.id}}"
               data-item-uuid="{{item.uuid}}"
-              {{#if item.removed}} style="background: lightcoral;"{{/if}}>
+              {{ifThen item.removed 'style=background:lightcoral;' ''}}>
               <div class="item-name flexrow">
                 <div class="item-image" style="background-image: url({{item.img}})"></div>
                 <h4><a data-feat-idx="{{i}}">{{item.displayName}}</a></h4>
@@ -256,9 +250,9 @@
     {{#if tables.length}}
       <ol class="items-list magic-item-list">
         <li class="items-header flexrow">
-          <h3 class="item-name flexrow">{{localize "MAGICITEMS.SheetTable"}}</h3>
-          <div class="item-detail table-usage-head">{{localize "MAGICITEMS.SheetUsage"}}</div>
-          <div class="item-detail table-consumption-head">{{localize "MAGICITEMS.SheetConsumption"}}</div>
+          <h3 class="item-name flexrow">{{localize "magicitems.SheetTable"}}</h3>
+          <div class="item-detail table-usage-head">{{localize "magicitems.SheetUsage"}}</div>
+          <div class="item-detail table-consumption-head">{{localize "magicitems.SheetConsumption"}}</div>
           <div class="item-controls spell-controls-head">&nbsp;</div>
         </li>
         <ol class="item-list">
@@ -266,7 +260,7 @@
             <li class="item flexrow" 
               data-item-id="{{item.id}}"
               data-item-uuid="{{item.id}}"
-              {{#if item.removed}} style="background: lightcoral;"{{/if}}>
+              {{ifThen item.removed 'style=background:lightcoral;' ''}}>
               <div class="item-name flexrow">
                 <div class="item-image" style="background-image: url({{item.img}})">{{{@root/rollIcon}}}</div>
                 <h4><a data-table-idx="{{i}}">{{item.displayName}}</a></h4>
@@ -306,7 +300,7 @@
 
     {{#if empty}}
       <li class="item flexrow">
-        <div class="spell-drag-content">{{localize "MAGICITEMS.SheetDragContent"}}</div>
+        <div class="spell-drag-content">{{localize "magicitems.SheetDragContent"}}</div>
       </li>
     {{/if}}
 

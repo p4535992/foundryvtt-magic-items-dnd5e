@@ -26,7 +26,7 @@ export class MagicItem {
     this.destroyFlavorText = data.destroyFlavorText;
     this.destroyDC = data.destroyDC;
     this.sorting = data.sorting;
-    this.sortingModes = { l: "MAGICITEMS.SheetSortByLevel", a: "MAGICITEMS.SheetSortAlphabetically" };
+    this.sortingModes = { l: "magicitems.SheetSortByLevel", a: "magicitems.SheetSortAlphabetically" };
 
     this.spells = Object.values(data.spells ? data.spells : {})
       .filter((spell) => spell !== "null")
@@ -75,8 +75,8 @@ export class MagicItem {
 
   get destroyTarget() {
     return this.chargeType === "c1"
-      ? game.i18n.localize("MAGICITEMS.SheetObjectTarget")
-      : game.i18n.localize("MAGICITEMS.SheetSpellTarget");
+      ? game.i18n.localize("magicitems.SheetObjectTarget")
+      : game.i18n.localize("magicitems.SheetSpellTarget");
   }
 
   defaultData() {
@@ -95,7 +95,7 @@ export class MagicItem {
       destroyCheck: "d1",
       destroyType: "dt1",
       destroyDC: 0,
-      destroyFlavorText: game.i18n.localize("MAGICITEMS.MagicItemDestroy"),
+      destroyFlavorText: game.i18n.localize("magicitems.MagicItemDestroy"),
       sorting: "l",
       spells: {},
       feats: {},
@@ -154,7 +154,7 @@ export class MagicItem {
   }
 
   get rechargeText() {
-    return this.rechargeType === "t3" ? game.i18n.localize("MAGICITEMS.RechargeTypeFull") : this.recharge;
+    return this.rechargeType === "t3" ? game.i18n.localize("magicitems.RechargeTypeFull") : this.recharge;
   }
 
   get empty() {

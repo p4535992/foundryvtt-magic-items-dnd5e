@@ -1,4 +1,4 @@
-import CONSTANTS from "../constants/constants.js";
+import CONSTANTS from "../constants.js";
 import Logger from "./Logger.js";
 import { RetrieveHelpers } from "./retrieve-helpers.js";
 
@@ -93,6 +93,8 @@ export async function runMacroOnExplicitActor(explicitActor, macroReference, ...
             ${macro.command}
           })();`;
       }
+      // Legacy macro execution evaluates the stored command body, so the Function constructor is required here.
+      // eslint-disable-next-line no-new-func
       const fn = Function("speaker", "actor", "token", "character", "event", "args", body);
 
       Logger.debug("runMacro | ", { body, fn });
@@ -118,7 +120,7 @@ export async function runMacroOnExplicitActor(explicitActor, macroReference, ...
       Logger.warn(`Something is wrong a macro can be only a 'char' or a 'script'`, true);
     }
   } catch (err) {
-    throw Logger.error(`Error when executing macro ${macroReference}!`, true, macroDataArr, err);
+    throw Logger.error(`Error when executing macro ${macroReference}!`, true, macroData, err);
   }
 
   return result;
@@ -137,7 +139,7 @@ export function getOwnedCharacters(user = false) {
 
 export function getUserCharacter(user = false) {
   user = user || game.user;
-  return user.character || (user.isGM ? false : getOwnedCharacters(user)?.[0] ?? false);
+  return user.character || (user.isGM ? false : (getOwnedCharacters(user)?.[0] ?? false));
 }
 
 export function isValidImage(pathToImage) {
@@ -160,7 +162,7 @@ export function parseAsArray(obj) {
   if (!obj) {
     return [];
   }
-  let arr = [];
+  let arr;
   if (typeof obj === "string" || obj instanceof String) {
     arr = obj.split(",");
   } else if (obj.constructor === Array) {

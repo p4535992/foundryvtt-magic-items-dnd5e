@@ -1,12 +1,12 @@
-import { MAGICITEMS } from "../config";
-import CONSTANTS from "../constants/constants";
-import Logger from "../lib/Logger";
-import { RetrieveHelpers } from "../lib/retrieve-helpers";
-import { MagicItemHelpers } from "../magic-item-helpers";
-import { OwnedMagicItemFeat } from "../magic-item-owned-entry/OwnedMagicItemFeat";
-import { OwnedMagicItemSpell } from "../magic-item-owned-entry/OwnedMagicItemSpell";
-import { OwnedMagicItemTable } from "../magic-item-owned-entry/OwnedMagicItemTable";
-import { MagicItem } from "./MagicItem";
+import { MAGICITEMS } from "../config.js";
+import CONSTANTS from "../constants.js";
+import Logger from "../lib/Logger.js";
+import { RetrieveHelpers } from "../lib/retrieve-helpers.js";
+import { MagicItemHelpers } from "../magic-item-helpers.js";
+import { OwnedMagicItemFeat } from "../magic-item-owned-entry/OwnedMagicItemFeat.js";
+import { OwnedMagicItemSpell } from "../magic-item-owned-entry/OwnedMagicItemSpell.js";
+import { OwnedMagicItemTable } from "../magic-item-owned-entry/OwnedMagicItemTable.js";
+import { MagicItem } from "./MagicItem.js";
 
 export class OwnedMagicItem extends MagicItem {
   constructor(item, actor, magicItemActor, flagsData) {
@@ -22,10 +22,10 @@ export class OwnedMagicItem extends MagicItem {
     this.uses = parseInt("uses" in flagsData ? flagsData.uses : this.charges);
 
     this.rechargeableLabel = this.rechargeable
-      ? `(${game.i18n.localize("MAGICITEMS.SheetRecharge")}: ${this.rechargeText} ${
+      ? `(${game.i18n.localize("magicitems.SheetRecharge")}: ${this.rechargeText} ${
           MagicItemHelpers.localized(MAGICITEMS.rechargeUnits)[this.rechargeUnit]
         } )`
-      : game.i18n.localize("MAGICITEMS.SheetNoRecharge");
+      : game.i18n.localize("magicitems.SheetNoRecharge");
 
     this.magicItemActor = magicItemActor;
 
@@ -91,7 +91,7 @@ export class OwnedMagicItem extends MagicItem {
   rollByName(itemName) {
     let found = this.ownedEntries.filter((entry) => entry.name === itemName);
     if (!found.length) {
-      Logger.warn(game.i18n.localize("MAGICITEMS.WarnNoMagicItemSpell") + itemName, true);
+      Logger.warn(game.i18n.localize("magicitems.WarnNoMagicItemSpell") + itemName, true);
       return;
     }
     found[0].roll();
@@ -104,7 +104,7 @@ export class OwnedMagicItem extends MagicItem {
   async consume(consumption) {
     if (this.item.system.uses.value) {
       const usage = Math.max(this.item.system.uses.value - consumption, 0);
-      var embeddedDocument = await RetrieveHelpers.getItemAsync(this.item);
+      const embeddedDocument = await RetrieveHelpers.getItemAsync(this.item);
       embeddedDocument.update({
         [CONSTANTS.CURRENT_CHARGES_PATH]: usage,
       });
@@ -131,11 +131,11 @@ export class OwnedMagicItem extends MagicItem {
       await r.evaluate();
       destroyed = r.total === 1;
       await r.toMessage({
-        flavor: `<b>${this.name}</b> ${game.i18n.localize("MAGICITEMS.MagicItemDestroyCheck")}
+        flavor: `<b>${this.name}</b> ${game.i18n.localize("magicitems.MagicItemDestroyCheck")}
                         - ${
                           destroyed
-                            ? game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckFailure")
-                            : game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckSuccess")
+                            ? game.i18n.localize("magicitems.MagicItemDestroyCheckFailure")
+                            : game.i18n.localize("magicitems.MagicItemDestroyCheckSuccess")
                         }`,
         speaker: ChatMessage.getSpeaker({ actor: this.actor, token: this.actor.token }),
       });
@@ -144,11 +144,11 @@ export class OwnedMagicItem extends MagicItem {
       await r.evaluate();
       destroyed = r.total <= this.destroyDC;
       await r.toMessage({
-        flavor: `<b>${this.name}</b> ${game.i18n.localize("MAGICITEMS.MagicItemDestroyCheck")}
+        flavor: `<b>${this.name}</b> ${game.i18n.localize("magicitems.MagicItemDestroyCheck")}
                         - ${
                           destroyed
-                            ? game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckFailure")
-                            : game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckSuccess")
+                            ? game.i18n.localize("magicitems.MagicItemDestroyCheckFailure")
+                            : game.i18n.localize("magicitems.MagicItemDestroyCheckSuccess")
                         }`,
         speaker: ChatMessage.getSpeaker({ actor: this.actor, token: this.actor.token }),
       });
@@ -189,11 +189,11 @@ export class OwnedMagicItem extends MagicItem {
 
   async doRecharge() {
     let amount = 0,
-      updated = 0,
+      updated,
       msg = `<b>Magic Item:</b> ${this.rechargeableLabel}<br>`;
 
-    let prefix = game.i18n.localize("MAGICITEMS.SheetRechargedBy");
-    let postfix = game.i18n.localize("MAGICITEMS.SheetChargesLabel");
+    let prefix = game.i18n.localize("magicitems.SheetRechargedBy");
+    let postfix = game.i18n.localize("magicitems.SheetChargesLabel");
     if (!this.internal) {
       if (this.rechargeType === MAGICITEMS.NUMERIC_RECHARGE) {
         amount = parseInt(this.recharge);
@@ -206,7 +206,7 @@ export class OwnedMagicItem extends MagicItem {
         msg += `<b>${prefix}</b>: ${r.result} = ${r.total} ${postfix}`;
       }
       if (this.rechargeType === MAGICITEMS.FORMULA_FULL) {
-        msg += `<b>${game.i18n.localize("MAGICITEMS.RechargeTypeFullText")}</b>`;
+        msg += `<b>${game.i18n.localize("magicitems.RechargeTypeFullText")}</b>`;
       }
 
       if (this.chargesOnWholeItem) {
@@ -278,7 +278,7 @@ export class OwnedMagicItem extends MagicItem {
   }
 
   getRechargeableLabel() {
-    return `(${game.i18n.localize("MAGICITEMS.SheetRecharge")}: ${this.rechargeText} ${
+    return `(${game.i18n.localize("magicitems.SheetRecharge")}: ${this.rechargeText} ${
       MagicItemHelpers.localized(MAGICITEMS.rechargeUnits)[this.rechargeUnit]
     } )`;
   }

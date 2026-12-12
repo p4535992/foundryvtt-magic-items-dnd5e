@@ -1,6 +1,6 @@
-import CONSTANTS from "../constants/constants";
-import Logger from "../lib/Logger";
-import { RetrieveHelpers } from "../lib/retrieve-helpers";
+import CONSTANTS from "../constants.js";
+import Logger from "../lib/Logger.js";
+import { RetrieveHelpers } from "../lib/retrieve-helpers.js";
 
 export class AbstractOwnedMagicItemEntry {
   constructor(magicItem, item) {
@@ -87,11 +87,11 @@ export class AbstractOwnedMagicItemEntry {
       await r.evaluate();
       destroyed = r.total === 1;
       await r.toMessage({
-        flavor: `<b>${this.name}</b> ${game.i18n.localize("MAGICITEMS.MagicItemDestroyCheck")}
+        flavor: `<b>${this.name}</b> ${game.i18n.localize("magicitems.MagicItemDestroyCheck")}
             - ${
               destroyed
-                ? game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckFailure")
-                : game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckSuccess")
+                ? game.i18n.localize("magicitems.MagicItemDestroyCheckFailure")
+                : game.i18n.localize("magicitems.MagicItemDestroyCheckSuccess")
             }`,
         speaker: ChatMessage.getSpeaker({ actor: this.magicItem.actor, token: this.magicItem.actor.token }),
       });
@@ -100,11 +100,11 @@ export class AbstractOwnedMagicItemEntry {
       await r.evaluate();
       destroyed = r.total <= this.destroyDC;
       await r.toMessage({
-        flavor: `<b>${this.name}</b> ${game.i18n.localize("MAGICITEMS.MagicItemDestroyCheck")}
+        flavor: `<b>${this.name}</b> ${game.i18n.localize("magicitems.MagicItemDestroyCheck")}
                         - ${
                           destroyed
-                            ? game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckFailure")
-                            : game.i18n.localize("MAGICITEMS.MagicItemDestroyCheckSuccess")
+                            ? game.i18n.localize("magicitems.MagicItemDestroyCheckFailure")
+                            : game.i18n.localize("magicitems.MagicItemDestroyCheckSuccess")
                         }`,
         speaker: ChatMessage.getSpeaker({ actor: this.actor, token: this.actor.token }),
       });
@@ -120,20 +120,20 @@ export class AbstractOwnedMagicItemEntry {
   }
 
   showNoChargesMessage(callback) {
-    const message = game.i18n.localize("MAGICITEMS.SheetNoChargesMessage");
-    const title = game.i18n.localize("MAGICITEMS.SheetDialogTitle");
+    const message = game.i18n.localize("magicitems.SheetNoChargesMessage");
+    const title = game.i18n.localize("magicitems.SheetDialogTitle");
     let d = new Dialog({
       title: title,
       content: `<b>'${this.magicItem.name}'</b> - ${message} <b>'${this.item.name}'</b><br><br>`,
       buttons: {
         use: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("MAGICITEMS.SheetDialogUseAnyway"),
+          label: game.i18n.localize("magicitems.SheetDialogUseAnyway"),
           callback: () => callback(),
         },
         close: {
           icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("MAGICITEMS.SheetDialogClose"),
+          label: game.i18n.localize("magicitems.SheetDialogClose"),
           callback: () => d.close(),
         },
       },
@@ -143,20 +143,20 @@ export class AbstractOwnedMagicItemEntry {
   }
 
   activeEffectMessage(callback) {
-    const message = game.i18n.localize("MAGICITEMS.ToggleActiveEffectDialogMessage");
-    const title = game.i18n.localize("MAGICITEMS.ToggleActiveEffectDialogTitle");
+    const message = game.i18n.localize("magicitems.ToggleActiveEffectDialogMessage");
+    const title = game.i18n.localize("magicitems.ToggleActiveEffectDialogTitle");
     let x = new Dialog({
       title: title,
       content: `${message}<br><br>`,
       buttons: {
         use: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("MAGICITEMS.ToggleActiveEffectDialogYes"),
+          label: game.i18n.localize("magicitems.ToggleActiveEffectDialogYes"),
           callback: () => callback(),
         },
         close: {
           icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("MAGICITEMS.ToggleActiveEffectDialogNo"),
+          label: game.i18n.localize("magicitems.ToggleActiveEffectDialogNo"),
           callback: () => x.close(),
         },
       },
@@ -172,15 +172,15 @@ export class AbstractOwnedMagicItemEntry {
     );
     let dialog = await foundry.applications.api.DialogV2.prompt({
       window: {
-        title: game.i18n.localize("MAGICITEMS.SummoningDialogTitle"),
+        title: game.i18n.localize("magicitems.SummoningDialogTitle"),
       },
       content: html,
       modal: true,
       rejectClose: false,
       ok: {
-        label: game.i18n.localize("MAGICITEMS.SummoningDialogButton"),
+        label: game.i18n.localize("magicitems.SummoningDialogButton"),
         icon: "fas fa-wand-magic-sparkles",
-        callback: (event, button, dialog) => button.form.elements,
+        callback: (event, button, _dialog) => button.form.elements,
       },
     });
     return dialog;
@@ -223,7 +223,7 @@ export class AbstractOwnedMagicItemEntry {
         });
         const ae = await ActiveEffect.implementation.create(effect, { parent: actor });
         if (!ae) {
-          Logger.warn(game.i18n.localize("MAGICITEMS.ToggleActiveEffectError"), true);
+          Logger.warn(game.i18n.localize("magicitems.ToggleActiveEffectError"), true);
         }
       });
     });
@@ -238,7 +238,7 @@ export class AbstractOwnedMagicItemEntry {
         ChatMessage.create({
           user: game.user_id,
           speaker: ChatMessage.getSpeaker({ actor: this.magicItem.actor, token: this.magicItem.actor.token }),
-          content: game.i18n.format(game.i18n.localize("MAGICITEMS.ShowChargesMessage"), {
+          content: game.i18n.format(game.i18n.localize("magicitems.ShowChargesMessage"), {
             name: this.magicItem.name,
             chargesLeft: charges,
             chargesMax: maxCharges,

@@ -3,8 +3,8 @@
  * @module
  */
 
-import CONSTANTS, { MODULE_ID, MODULE_PATH } from "../constants.js";
-import { MagicItem } from "../magic-item/magic-item.js";
+import CONSTANTS, { MODULE_ID, MODULE_PATH, translationKey } from "../constants.js";
+import { MagicItem } from "../domain/magic-item.js";
 import { MagicItemActor } from "../magic-item-actor.js";
 import { MagicItemSheet } from "../magic-item-sheet.js";
 import { MagicItemTab } from "../features/magic-items/tab.js";
@@ -22,25 +22,20 @@ function registerTidyHooks() {
     tidyApi = api;
 
     const magicItemsTab = new api.models.HandlebarsTab({
-      title: "Magic Item",
+      title: game.i18n.localize(translationKey("TabLabel")),
       tabId: MODULE_ID,
       path: `${MODULE_PATH}/templates/magic-item-tab.hbs`,
-      enabled: (data) => MagicItemTab.isAcceptedItemType(data.item) && MagicItemTab.isAllowedToShow(),
-      getData(data) {
-        const flagsData = foundry.utils.getProperty(data.item, `flags.${MODULE_ID}`);
-        return new MagicItem(flagsData);
-      },
+      enabled: (data) => MagicItem.supports(data.item) && MagicItem.isAllowed(),
+      getData: (data) => MagicItemTab.buildContext(data.item),
       onRender(params) {
-        const flagsData = foundry.utils.getProperty(params.data.item, `flags.${MODULE_ID}`);
-        const magicItem = new MagicItem(flagsData);
         const section = params.element.querySelector(".magicitems-content");
         if (!section) return;
 
         if (params.data.editable) {
           MagicItemTab.activateListeners({
-            item: params.data.item,
             section,
-            magicItem,
+            magicItem: new MagicItem(params.data.item),
+            refresh: () => params.app?.render?.(),
           });
         } else {
           MagicItemTab.disableInputs(section);

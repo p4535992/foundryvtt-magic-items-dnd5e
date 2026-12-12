@@ -1,276 +1,127 @@
 <section class="tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
   {{#with magicItem}}
   <div class="magicitems-content">
-  <div class="form-group">
-    <label>{{localize "magicitems.SheetEnabled"}}</label>
-    <input type="checkbox" name="flags.magicitems.enabled" {{checked enabled}} />
-    <input type="hidden" name="flags.magicitems.default" value="{{default}}" />
+    <fieldset class="magicitems-settings">
+      <legend>{{localize "magicitems.TabLabel"}}</legend>
+
+      <div class="form-group">
+        <label>{{localize "magicitems.SheetEnabled"}}</label>
+        <div class="form-fields">
+          <input type="checkbox" name="flags.magicitems.enabled" {{checked config.enabled}} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "magicitems.SheetActivation"}}</label>
+        <div class="form-fields">
+          <label class="checkbox">
+            <input type="checkbox" name="flags.magicitems.equipped" {{checked config.equipped}} />
+            {{localize "magicitems.SheetActivationEquipped"}}
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="flags.magicitems.attuned" {{checked config.attuned}} />
+            {{localize "magicitems.SheetActivationAttuned"}}
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "magicitems.SheetSorting"}}</label>
+        <div class="form-fields">
+          <select name="flags.magicitems.sorting">{{selectOptions sortingOptions selected=config.sorting}}</select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "magicitems.SheetDestroy"}}</label>
+        <div class="form-fields">
+          <input type="checkbox" name="flags.magicitems.destroy" {{checked config.destroy}} />
+          <select name="flags.magicitems.destroyCheck">{{selectOptions destroyChecks selected=config.destroyCheck}}</select>
+          <input type="text" name="flags.magicitems.destroyDC" value="{{config.destroyDC}}" />
+        </div>
+      </div>
+
+      <div class="form-group stacked">
+        <label>{{localize "magicitems.SheetDestroyFlavorText"}}</label>
+        <input type="text" name="flags.magicitems.destroyFlavorText" value="{{config.destroyFlavorText}}" />
+      </div>
+    </fieldset>
+
+    <fieldset class="magicitems-charges">
+      <legend>{{localize "magicitems.SheetChargesValue"}}</legend>
+
+      <div class="form-group">
+        <label>{{localize "magicitems.SheetCharges"}}</label>
+        <div class="form-fields">
+          <input type="text" data-uses-max value="{{uses.max}}" placeholder="0" />
+          <span class="magicitems-uses">{{uses.value}}</span>
+          <button type="button" class="unbutton" data-action="magicitems-charges" data-amount="-1"
+                  data-tooltip="{{localize 'magicitems.SheetSpendCharge'}}">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <button type="button" class="unbutton" data-action="magicitems-charges" data-amount="1"
+                  data-tooltip="{{localize 'magicitems.SheetRestoreCharge'}}">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "magicitems.SheetRecharge"}}</label>
+        <div class="form-fields">
+          <select data-uses-period>{{selectOptions recoveryPeriods selected=uses.period}}</select>
+          <select data-uses-type>{{selectOptions recoveryTypes selected=uses.type}}</select>
+          {{#if (eq uses.type "formula")}}
+          <input type="text" data-uses-formula value="{{uses.formula}}" />
+          {{/if}}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="magicitems-entries">
+      <legend>{{localize "magicitems.SheetEntries"}}</legend>
+
+      <ol class="magicitems-entry-list plain">
+        {{#each entries}}
+        <li class="magicitems-entry" data-entry-id="{{id}}" data-entry-kind="{{kind}}">
+          <img class="magicitems-entry-img" src="{{img}}" alt="{{name}}" width="24" height="24" />
+          <span class="magicitems-entry-name">
+            {{name}}{{#if level}} <span class="magicitems-entry-level">({{level}})</span>{{/if}}
+          </span>
+          <input
+            type="text"
+            class="magicitems-entry-cost"
+            data-entry-cost
+            value="{{cost}}"
+            data-tooltip="{{localize 'magicitems.SheetEntryCost'}}"
+          />
+          {{#if isSpell}}
+          <button type="button" class="unbutton" data-action="magicitems-spellbook"
+                  data-tooltip="{{localize 'magicitems.SheetEntrySpellbook'}}">
+            <i class="fa-solid fa-book{{#if spellbook}} active{{/if}}"></i>
+          </button>
+          {{/if}}
+          {{#if (eq kind "table")}}
+          <select class="magicitems-entry-usage" data-entry-usage>
+            {{selectOptions ../tableUsages selected=usage}}
+          </select>
+          {{/if}}
+          {{#if (eq kind "activity")}}
+          <button type="button" class="unbutton" data-action="magicitems-use"
+                  data-tooltip="{{localize 'magicitems.SheetEntryUse'}}">
+            <i class="fa-solid fa-dice-d20"></i>
+          </button>
+          {{/if}}
+          <button type="button" class="unbutton" data-action="magicitems-remove"
+                  data-tooltip="{{localize 'magicitems.SheetEntryRemove'}}">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </li>
+        {{else}}
+        <li class="magicitems-empty">{{localize "magicitems.SheetDragContent"}}</li>
+        {{/each}}
+      </ol>
+    </fieldset>
   </div>
-  <div class="magic-item-enabled {{ifThen enabled '' 'hidden'}}">
-    <div class="form-group">
-      <label>{{localize "magicitems.SheetActivation"}}</label>
-      {{localize "magicitems.SheetActivationEquipped"}}
-      <input type="checkbox" name="flags.magicitems.equipped" {{checked equipped}} style="margin-right: 5px;" />
-      {{localize "magicitems.SheetActivationAttuned"}}
-      <input type="checkbox" name="flags.magicitems.attuned" {{checked attuned}} />
-      
-    </div>
-    <div class="form-group">
-      <label>{{localize "magicitems.SheetInternalCharges"}}</label>
-      <input type="checkbox" name="flags.magicitems.internal" {{checked internal}} />
-    </div>
-    <div class="form-group {{ifThen internal 'hidden' ''}}">
-      <label>{{localize "magicitems.SheetCharges"}}</label>
-      <div class="form-fields" style="flex: 1">
-        <input class="magic-item-charges" type="text" name="flags.magicitems.charges" value="{{charges}}" {{disabled (eq internal true)}}/>
-        <select name="flags.magicitems.chargeType" class="magic-item-charges-type" {{disabled (eq internal true)}}>
-          {{selectOptions chargeTypes selected=chargeType}}
-        </select>
-      </div>
-    </div>
-    <div class="form-group">
-      <label>{{ formatString (localize "magicitems.SheetDestroy") (object target=destroyTarget) }}</label>
-      <div class="form-fields">
-        <input type="checkbox" name="flags.magicitems.destroy" {{checked destroy}} style="margin: 3px 10px;" />
-        <select name="flags.magicitems.destroyCheck" class="magic-item-destroy-check" {{disabled (eq destroy false)}}>
-          {{selectOptions destroyChecks selected=destroyCheck}}
-        </select>
-        <select
-          name="flags.magicitems.destroyType"
-          class="magic-item-destroy-type {{ifThen (eq chargeType 'c1') '' 'hidden'}}"
-          {{disabled (eq destroy false)}}
-        >
-          {{selectOptions destroyTypes selected=destroyType}}
-        </select>
-        <input type="text" name="flags.magicitems.destroyDC" class="magic-item-destroy-dc {{ifThen (eq destroyCheck 'd3') '' 'hidden'}}" 
-              value="{{destroyDC}}" style="margin: 3px 10px;" {{disabled (eq destroy false)}} />
-      </div>
-    </div>
-
-    <div class="form-group stacked magic-item-destroy-flavor-text {{ifThen destroy '' 'hidden'}}">
-      <label>{{localize "magicitems.SheetDestroyFlavorText"}}</label>
-      <input type="text" name="flags.magicitems.destroyFlavorText" value="{{destroyFlavorText}}" />
-    </div>
-
-    <div class="form-group {{ifThen internal 'hidden' ''}}">
-      <label>{{localize "magicitems.SheetRechargeable"}}</label>
-      <input type="checkbox" name="flags.magicitems.rechargeable" {{checked rechargeable}} />
-    </div>
-    <div class="form-group magic-item-recharge {{ifThen rechargeable '' 'hidden'}}">
-      <label>{{localize "magicitems.SheetRecharge"}}</label>
-      <div class="form-fields">
-        <input type="text" name="flags.magicitems.recharge" value="{{recharge}}" class="magic-item-recharge" {{disabled (eq rechargeType "t3")}} />
-        <select name="flags.magicitems.rechargeType">
-          {{selectOptions rechargeTypes selected=rechargeType}}
-        </select>
-        <select name="flags.magicitems.rechargeUnit">
-          {{selectOptions rechargeUnits selected=rechargeUnit}}
-        </select>
-      </div>
-    </div>
-    <div class="form-group magic-item-sort">
-      <label>{{localize "magicitems.SheetSortingMode"}}</label>
-      <div class="form-fields" style="justify-content: flex-end">
-        {{radioBoxes "flags.magicitems.sorting" sortingModes checked=sorting localize=true}}
-      </div>
-    </div>
-
-    {{#if spells.length}}
-      <ol class="magic-item-list items-list">
-        <li class="items-header flexrow">
-          <h3 class="item-name flexrow">{{localize "magicitems.SheetSpell"}}</h3>
-          <div class="item-detail spell-level-head">{{localize "magicitems.SheetLevel"}}</div>
-          <div class="item-detail spell-consumption-head">{{localize "magicitems.SheetConsumption"}}</div>
-          <div class="item-detail spell-upcast-head">{{localize "magicitems.SheetUpcast"}}</div>
-          <div class="item-detail spell-cost-head">{{localize "magicitems.SheetCost"}}</div>
-          <div class="item-detail spell-dc-head">{{localize "magicitems.SheetSaveDC"}}</div>
-          <div class="item-detail spell-atk-bonus">{{localize "magicitems.SheetAttackBonus"}}</div>
-          <div class="item-controls spell-controls-head">&nbsp;</div>
-        </li>
-        <ol class="item-list">
-          {{#each spells as |item i|}}
-            <li class="item flexrow" 
-              data-item-id="{{item.id}}"
-              data-item-uuid="{{item.uuid}}"
-              {{ifThen item.removed 'style=background:lightcoral;' ''}}>
-              <div class="item-name flexrow">
-                <div class="item-image" style="background-image: url({{item.img}})"><i class="fa fa-dice-d20"></i></div>
-                <h4><a data-spell-idx="{{i}}">{{item.displayName}}</a></h4>
-                <input type="hidden" name="flags.magicitems.spells.{{i}}.uuid" value="{{item.uuid}}" />
-                <input type="hidden" name="flags.magicitems.spells.{{i}}.id" value="{{item.id}}" />
-                <input type="hidden" name="flags.magicitems.spells.{{i}}.name" value="{{item.name}}" />
-                <input type="hidden" name="flags.magicitems.spells.{{i}}.pack" value="{{item.pack}}" />
-                <input type="hidden" name="flags.magicitems.spells.{{i}}.img" value="{{item.img}}" />
-                <input type="hidden" name="flags.magicitems.spells.{{i}}.baseLevel" value="{{item.baseLevel}}" />
-              </div>
-              <div class="item-detail spell-level">
-                <select class="spell-level" name="flags.magicitems.spells.{{i}}.level">
-                  {{selectOptions item.levels selected=item.level}}
-                </select>
-              </div>
-              <div class="item-detail spell-consumption">
-                <input
-                  class="spell-consumption"
-                  type="text"
-                  name="flags.magicitems.spells.{{i}}.consumption"
-                  value="{{item.consumption}}"
-                />
-              </div>
-              <div class="item-detail spell-upcast">
-                <select class="spell-upcast" name="flags.magicitems.spells.{{i}}.upcast">
-                  {{selectOptions item.upcasts selected=item.upcast}}
-                </select>
-              </div>
-              <div class="item-detail spell-cost">
-                <input
-                  class="spell-cost"
-                  type="text"
-                  name="flags.magicitems.spells.{{i}}.upcastCost"
-                  value="{{item.upcastCost}}"
-                />
-              </div>
-              <div class="item-detail flexrow spell-flat-and-dc">
-                <input
-                  class="spell-flat-dc"
-                  type="checkbox"
-                  name="flags.magicitems.spells.{{i}}.flatDc"
-                  {{checked item.flatDc}}
-                />
-                <input
-                  class="spell-dc"
-                  type="text"
-                  name="flags.magicitems.spells.{{i}}.dc"
-                  value="{{item.dc}}"
-                  {{enabled item.flatDc}}
-                />
-              </div>
-              <div class="item-detail flexrow spell-atk-bonus">
-                <input
-                  class="atk-bonus-checkbox"
-                  type="checkbox"
-                  name="flags.magicitems.spells.{{i}}.checkAtkBonus"
-                  {{checked item.checkAtkBonus}}
-                />
-                <input
-                  class="atk-bonus"
-                  type="text"
-                  name="flags.magicitems.spells.{{i}}.atkBonus"
-                  value="{{item.atkBonus}}"
-                  {{enabled item.checkAtkBonus}}
-                />
-              </div>
-              <div class="item-controls">
-                <a class="item-control item-delete item-spell" data-tooltip="Delete Spell">
-                  <i class="fas fa-trash" data-spell-idx="{{i}}"></i>
-                </a>
-              </div>
-            </li>
-          {{/each}}
-        </ol>
-      </ol>
-    {{/if}}
-
-    {{#if feats.length}}
-      <ol class="items-list magic-item-list">
-        <li class="items-header flexrow">
-          <h3 class="item-name flexrow">{{localize "magicitems.SheetFeat"}}</h3>
-          <div class="item-detail feat-effect-head">{{localize "magicitems.SheetEffect"}}</div>
-          <div class="item-detail feat-consumption-head">{{localize "magicitems.SheetConsumption"}}</div>
-          <div class="item-controls spell-controls-head">&nbsp;</div>
-        </li>
-        <ol class="item-list">
-          {{#each feats as |item i|}}
-            <li class="item flexrow" 
-              data-item-id="{{item.id}}"
-              data-item-uuid="{{item.uuid}}"
-              {{ifThen item.removed 'style=background:lightcoral;' ''}}>
-              <div class="item-name flexrow">
-                <div class="item-image" style="background-image: url({{item.img}})"></div>
-                <h4><a data-feat-idx="{{i}}">{{item.displayName}}</a></h4>
-                <input type="hidden" name="flags.magicitems.feats.{{i}}.uuid" value="{{item.uuid}}" />
-                <input type="hidden" name="flags.magicitems.feats.{{i}}.id" value="{{item.id}}" />
-                <input type="hidden" name="flags.magicitems.feats.{{i}}.name" value="{{item.name}}" />
-                <input type="hidden" name="flags.magicitems.feats.{{i}}.pack" value="{{item.pack}}" />
-                <input type="hidden" name="flags.magicitems.feats.{{i}}.img" value="{{item.img}}" />
-              </div>
-              <div class="item-detail feat-effect">
-                <select class="feat-effect" name="flags.magicitems.feats.{{i}}.effect">
-                  {{selectOptions item.effects selected=item.effect}}
-                </select>
-              </div>
-              <div class="item-detail feat-consumption">
-                <input
-                  class="feat-consumption"
-                  type="text"
-                  name="flags.magicitems.feats.{{i}}.consumption"
-                  value="{{item.consumption}}"
-                />
-              </div>
-              <div class="item-controls">
-                <a class="item-control item-delete item-feat" title="Delete Feature">
-                  <i class="fas fa-trash" data-feat-idx="{{i}}"></i>
-                </a>
-              </div>
-            </li>
-          {{/each}}
-        </ol>
-      </ol>
-    {{/if}}
-
-    {{#if tables.length}}
-      <ol class="items-list magic-item-list">
-        <li class="items-header flexrow">
-          <h3 class="item-name flexrow">{{localize "magicitems.SheetTable"}}</h3>
-          <div class="item-detail table-usage-head">{{localize "magicitems.SheetUsage"}}</div>
-          <div class="item-detail table-consumption-head">{{localize "magicitems.SheetConsumption"}}</div>
-          <div class="item-controls spell-controls-head">&nbsp;</div>
-        </li>
-        <ol class="item-list">
-          {{#each tables as |item i|}}
-            <li class="item flexrow" 
-              data-item-id="{{item.id}}"
-              data-item-uuid="{{item.id}}"
-              {{ifThen item.removed 'style=background:lightcoral;' ''}}>
-              <div class="item-name flexrow">
-                <div class="item-image" style="background-image: url({{item.img}})">{{{@root/rollIcon}}}</div>
-                <h4><a data-table-idx="{{i}}">{{item.displayName}}</a></h4>
-                <input type="hidden" name="flags.magicitems.tables.{{i}}.uuid" value="{{item.uuid}}" />
-                <input type="hidden" name="flags.magicitems.tables.{{i}}.id" value="{{item.id}}" />
-                <input type="hidden" name="flags.magicitems.tables.{{i}}.name" value="{{item.name}}" />
-                <input type="hidden" name="flags.magicitems.tables.{{i}}.pack" value="{{item.pack}}" />
-                <input type="hidden" name="flags.magicitems.tables.{{i}}.img" value="{{item.img}}" />
-              </div>
-              <div class="item-detail table-usage">
-                <select class="table-usage" name="flags.magicitems.tables.{{i}}.usage">
-                  {{selectOptions item.usages selected=item.usage}}
-                </select>
-              </div>
-              <div class="item-detail table-consumption">
-                <input
-                  class="table-consumption"
-                  type="text"
-                  name="flags.magicitems.tables.{{i}}.consumption"
-                  value="{{item.consumption}}"
-                />
-              </div>
-              <div class="item-controls">
-                <a class="item-control item-delete item-table" title="Delete Roll Table">
-                  <i class="fas fa-trash" data-table-idx="{{i}}"></i>
-                </a>
-              </div>
-            </li>
-          {{/each}}
-        </ol>
-      </ol>
-    {{/if}}
-
-    {{#if empty}}
-      <li class="item flexrow">
-        <div class="spell-drag-content">{{localize "magicitems.SheetDragContent"}}</div>
-      </li>
-    {{/if}}
-
-  </div>
-</div>
   {{/with}}
 </section>

@@ -4,10 +4,7 @@
  */
 
 import { MODULE_ID, MODULE_PATH, translationKey } from "../../constants.js";
-import { MagicItem } from "../../magic-item/magic-item.js";
-
-/** Item types that can carry magic item configuration. */
-const ACCEPTED_ITEM_TYPES = Object.freeze(["weapon", "equipment", "consumable", "tool", "backpack", "feat"]);
+import { MagicItem } from "../../domain/magic-item.js";
 
 /** Identifier shared by the sheet part and its tab. */
 const PART_ID = MODULE_ID;
@@ -43,7 +40,7 @@ export class MagicItemTab {
       SheetClass.TABS.push({
         tab: PART_ID,
         label: translationKey("TabLabel"),
-        condition: (document) => MagicItemTab.isAcceptedItemType(document) && MagicItemTab.isAllowedToShow(),
+        condition: (document) => MagicItem.supports(document) && MagicItem.isAllowed(),
       });
     }
 
@@ -59,8 +56,32 @@ export class MagicItemTab {
    */
   static prepareContext(sheet, partId, context) {
     if (partId !== PART_ID) return;
-    const flagsData = foundry.utils.getProperty(sheet.document, `flags.${MODULE_ID}`);
-    context.magicItem = new MagicItem(flagsData);
+    Object.assign(context, MagicItemTab.buildContext(sheet.document));
+  }
+
+  /**
+   * Build the template context of the tab.
+   * @param {object} item The item document.
+   * @returns {object} Context exposing the `magicItem` root.
+   */
+  static buildContext(item) {
+    const magicItem = new MagicItem(item);
+    return {
+      magicItem: {
+        config: magicItem.flags,
+        destroyChecks: magicItem.destroyChecks,
+        entries: magicItem.entries,
+        recoveryPeriods: CONFIG.DND5E.limitedUsePeriods.recoveryOptions,
+        recoveryTypes: [
+          { value: "recoverAll", label: game.i18n.localize("DND5E.USES.Recovery.Type.RecoverAll") },
+          { value: "loseAll", label: game.i18n.localize("DND5E.USES.Recovery.Type.LoseAll") },
+          { value: "formula", label: game.i18n.localize("DND5E.USES.Recovery.Type.Formula") },
+        ],
+        sortingOptions: magicItem.sortingOptions,
+        tableUsages: magicItem.tableUsages,
+        uses: magicItem.uses,
+      },
+    };
   }
 
   /**
@@ -75,72 +96,109 @@ export class MagicItemTab {
     if (!section) return;
 
     const item = app.document ?? app.item;
-    if (!MagicItemTab.isAcceptedItemType(item)) return;
+    if (!MagicItem.supports(item)) return;
 
     if (app.isEditable === false) {
       MagicItemTab.disableInputs(section);
       return;
     }
 
-    const magicItem = new MagicItem(foundry.utils.getProperty(item, `flags.${MODULE_ID}`));
-    MagicItemTab.activateListeners({ item, section, magicItem });
+    MagicItemTab.activateListeners({ app, section, magicItem: new MagicItem(item) });
   }
 
   /**
-   * Wire the tab controls to the item flags.
+   * Wire the tab controls to the item activities and flags.
    * @param {object} params The listener parameters.
-   * @param {object} params.item The item document being edited.
+   * @param {object} [params.app] The item sheet instance, re-rendered after each change.
    * @param {HTMLElement} params.section The tab section element.
    * @param {MagicItem} params.magicItem The magic item configuration.
+   * @param {Function} [params.refresh] Render callback replacing the default `app.render()`.
    * @returns {void}
    */
-  static activateListeners({ item, section, magicItem }) {
-    const persist = () => item.update({ flags: { [MODULE_ID]: magicItem.serializeData() } });
+  static activateListeners({ app, section, magicItem, refresh }) {
+    /**
+     * Resolve the entry owning an element.
+     * @param {HTMLElement} element
+     * @returns {object|undefined}
+     */
+    const entryOf = (element) => {
+      const id = element.closest("[data-entry-id]")?.dataset.entryId;
+      return magicItem.entries.find((entry) => entry.id === id);
+    };
 
-    for (const [selector, remove] of [
-      [".item-delete.item-spell", (index) => magicItem.removeSpell(index)],
-      [".item-delete.item-feat", (index) => magicItem.removeFeat(index)],
-      [".item-delete.item-table", (index) => magicItem.removeTable(index)],
-    ]) {
-      for (const button of section.querySelectorAll(selector)) {
-        button.addEventListener("click", (event) => {
-          event.preventDefault();
-          remove(
-            event.currentTarget.dataset.spellIdx ??
-              event.currentTarget.dataset.featIdx ??
-              event.currentTarget.dataset.tableIdx,
-          );
-          void persist();
-        });
+    const render = refresh ?? (() => app?.render?.());
+
+    section.addEventListener("click", async (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      event.preventDefault();
+
+      const action = button.dataset.action;
+      const entry = entryOf(button);
+
+      if (action === "magicitems-use") {
+        if (entry) await magicItem.use(entry);
+        return;
       }
-    }
+      if (!entry) return;
+      if (action === "magicitems-remove") await magicItem.removeEntry(entry);
+      else if (action === "magicitems-spellbook") await magicItem.toggleSpellbook(entry);
+      else if (action === "magicitems-charges") await magicItem.changeCharges(Number(button.dataset.amount ?? 1));
+      else return;
 
-    section.querySelector("input[name='flags.magicitems.internal']")?.addEventListener("click", async (event) => {
-      await magicItem.updateInternalCharges(event.currentTarget.checked, item);
-      await persist();
+      render();
     });
 
-    for (const [selector, entries] of [
-      ["a[data-spell-idx]", magicItem.spells],
-      ["a[data-feat-idx]", magicItem.feats],
-      ["a[data-table-idx]", magicItem.tables],
-    ]) {
-      for (const anchor of section.querySelectorAll(selector)) {
-        anchor.addEventListener("click", (event) => {
-          event.preventDefault();
-          const index = Number(
-            event.currentTarget.dataset.spellIdx ??
-              event.currentTarget.dataset.featIdx ??
-              event.currentTarget.dataset.tableIdx,
-          );
-          entries[index]?.renderSheet();
-        });
+    section.addEventListener("change", async (event) => {
+      const usesMax = event.target.closest("[data-uses-max]");
+      if (usesMax) {
+        await magicItem.setUsesMax(usesMax.value);
+        render();
+        return;
       }
-    }
+
+      const period = event.target.closest("[data-uses-period]");
+      if (period) {
+        await magicItem.setRecovery({ period: period.value });
+        render();
+        return;
+      }
+
+      const type = event.target.closest("[data-uses-type]");
+      if (type) {
+        await magicItem.setRecovery({ type: type.value });
+        render();
+        return;
+      }
+
+      const formula = event.target.closest("[data-uses-formula]");
+      if (formula) {
+        await magicItem.setRecovery({ formula: formula.value });
+        render();
+        return;
+      }
+
+      const cost = event.target.closest("[data-entry-cost]");
+      if (cost) {
+        const entry = entryOf(cost);
+        if (entry) await magicItem.setEntryCost(entry, cost.value);
+        render();
+        return;
+      }
+
+      const usage = event.target.closest("[data-entry-usage]");
+      if (usage) {
+        const entry = entryOf(usage);
+        if (entry) await magicItem.setTableUsage(entry, usage.value);
+        render();
+      }
+    });
 
     section.addEventListener("dragover", (event) => event.preventDefault());
-    section.addEventListener("drop", (event) => {
-      void MagicItemTab.onDrop({ event, item, magicItem });
+    section.addEventListener("drop", async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (await MagicItemTab.onDrop({ event, magicItem })) render();
     });
   }
 
@@ -150,51 +208,27 @@ export class MagicItemTab {
    * @returns {void}
    */
   static disableInputs(section) {
-    for (const control of section.querySelectorAll("input, select, textarea")) {
+    for (const control of section.querySelectorAll("input, select, textarea, button")) {
       control.disabled = true;
     }
   }
 
   /**
-   * Add a dropped spell, feat or table to the magic item.
+   * Add a dropped spell, feat or roll table to the magic item.
    * @param {object} params The drop parameters.
    * @param {DragEvent} params.event The drop event.
-   * @param {object} params.item The target item.
    * @param {MagicItem} params.magicItem The magic item configuration.
-   * @returns {Promise<void>}
+   * @returns {Promise<boolean>} Whether an entry was added.
    */
-  static async onDrop({ event, item, magicItem }) {
-    event.preventDefault();
-
+  static async onDrop({ event, magicItem }) {
     let data;
     try {
       data = JSON.parse(event.dataTransfer.getData("text/plain"));
-      if (!magicItem.support(data.type)) return;
     } catch {
-      return;
+      return false;
     }
 
-    const entity = await fromUuid(data.uuid);
-    if (!entity || !magicItem.compatible(entity)) return;
-
-    magicItem.addEntity(entity, entity.pack ? entity.pack : "world");
-    await item.update({ flags: { [MODULE_ID]: magicItem.serializeData() } });
-  }
-
-  /**
-   * Test whether an item type can carry magic item configuration.
-   * @param {object} document The item document.
-   * @returns {boolean}
-   */
-  static isAcceptedItemType(document) {
-    return ACCEPTED_ITEM_TYPES.includes(document?.type);
-  }
-
-  /**
-   * Test whether the current user may see the tab.
-   * @returns {boolean}
-   */
-  static isAllowedToShow() {
-    return game.user.isGM || !game.settings.get(MODULE_ID, "hideFromPlayers");
+    const entity = data.uuid ? await fromUuid(data.uuid) : null;
+    return magicItem.addEntity(entity);
   }
 }

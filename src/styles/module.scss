@@ -117,6 +117,61 @@
 .dnd5e.sheet.item .magicitems-content .item-detail select {
     width: 100%;
 }
+/* Magic item tab entries (ApplicationV2 and Tidy 5e). */
+.magicitems-content .magicitems-entry-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.magicitems-content .magicitems-entry {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.magicitems-content .magicitems-entry:last-child {
+    border-bottom: none;
+}
+
+.magicitems-content .magicitems-entry-img {
+    flex: 0 0 24px;
+    border: none;
+}
+
+.magicitems-content .magicitems-entry-name {
+    flex: 1;
+}
+
+.magicitems-content .magicitems-entry-cost {
+    flex: 0 0 3rem;
+    text-align: center;
+}
+
+.magicitems-content .magicitems-entry-usage {
+    flex: 0 0 6rem;
+}
+
+.magicitems-content .magicitems-entry button[data-action] {
+    flex: 0 0 1.5rem;
+}
+
+.magicitems-content .magicitems-entry .fa-book.active {
+    color: var(--dnd5e-color-gold, #9f9275);
+}
+
+.magicitems-content .magicitems-uses {
+    flex: 0 0 2.5rem;
+    text-align: center;
+}
+
+.magicitems-content .magicitems-empty {
+    padding: 8px;
+    text-align: center;
+    color: #828180;
+}
 
 .dnd5e.sheet.actor .magicitems-head {
     margin-top: 10px;

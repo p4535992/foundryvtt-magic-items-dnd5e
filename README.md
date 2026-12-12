@@ -58,6 +58,9 @@ To install this module manually:
 2. In this tab, you can drag spells from a compendium and configure its consumption which will be subtracted from the total number of charges each time the spell is used.
 3. It is also possible to configure the max number of charges, if they can be can be recharged and when, and if the item will be destroyed when the charges reach 0.
 
+Every dropped spell becomes a native `cast` activity, so the item can also be used from the Activities tab of the sheet,
+and the charges are the native item uses (`system.uses`) recharged by the core dnd5e recovery cycle.
+
 <div align="center">
 
 ![example0](/wiki/example0.png?raw=true)
@@ -123,12 +126,30 @@ All informations about the api and the sheet integration can be found here [API]
 
 ## Compatibility
 
-| **Name**                                                                                               | **Compatibility** | **Additional information**              |
-| ------------------------------------------------------------------------------------------------------ | :---------------: | --------------------------------------- |
-| Legacy DnD 5e sheet                                                                                    |        ✔️         |                                         |
-| DND5e 3.0 Sheet                                                                                        |        ✔️         | released in 1.6.0                       |
-| [Compact DnDBeyond-like 5e Character Sheet](https://github.com/eastcw/foundryvtt-compactBeyond5eSheet) |   :interrobang:   | Works, but doesn't show in Actions tab. |
-| [Tidy 5e Sheet Rewrite](https://github.com/kgar/foundry-vtt-tidy-5e-sheets/)                           |        ✔️         |                                         |
+The module targets Foundry VTT 14 and dnd5e 6.x and supports two sheet families only:
+
+| **Sheet**                                                                              | **Compatibility** | **Additional information**                                            |
+| -------------------------------------------------------------------------------------- | :---------------: | --------------------------------------------------------------------- |
+| Native dnd5e 6 item and actor sheets (`ItemSheet5e`, `ContainerSheet`, `ActorSheet5e`) |        ✔️         | The Magic Item tab is injected as an ApplicationV2 sheet part.        |
+| [Tidy 5e Sheets](https://github.com/kgar/foundry-vtt-tidy-5e-sheets/)                  |        ✔️         | Registered through the Tidy 5e Sheets API when that module is active. |
+
+Other sheet modules are not supported: legacy dnd5e sheets and third-party rewrites (for example the
+Compact DnDBeyond-like sheet) are out of scope for the dnd5e 6 rebuild.
+
+## Data model
+
+Magic item entries are native dnd5e activities, not module-specific flag arrays:
+
+| Data                                | Location                                                                                                                          |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Spell entry                         | `system.activities.<id>` of type `cast`, carrying `spell.uuid`, `spell.spellbook` and `consumption.targets[0].type = "itemUses"`. |
+| Feat entry                          | The feat's own activities cloned onto the item with the same `itemUses` consumption.                                              |
+| Roll table entry                    | `flags.magicitems.tables.<uuid>`.                                                                                                 |
+| Charges                             | `system.uses.max`, `system.uses.spent` and `system.uses.recovery`.                                                                |
+| Activation, sorting and destruction | `flags.magicitems.enabled`, `equipped`, `attuned`, `sorting`, `destroy`, `destroyCheck`, `destroyDC`, `destroyFlavorText`.        |
+
+Entries created through the tab carry `flags.magicitems.entry` and `flags.magicitems.sourceUuid`, which is how the tab
+lists them without touching activities created by hand in the native Activities tab.
 
 # Development
 
